@@ -1,0 +1,140 @@
+
+<section class="rr-page">
+  <div class="rr-heading">
+    <div>
+      <span class="rr-eyebrow">RESTAURANT / REQUESTS</span>
+      <h2>Заявки</h2>
+      <p id="rrRestaurantName">Обращения вашего ресторана</p>
+    </div>
+
+    <div class="rr-heading-actions">
+      <button id="rrRefresh" class="rr-btn rr-btn-secondary"
+              type="button">
+        Обновить
+      </button>
+      <button id="rrCreate" class="rr-btn rr-btn-primary" type="button">
+        + Новая заявка
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="rr-stats">
+    <div class="rr-stat">
+      <span>Всего заявок</span>
+      <strong id="rrStatAll">—</strong>
+      <small>Ваш ресторан</small>
+    </div>
+    <div class="rr-stat">
+      <span>Новые</span>
+      <strong id="rrStatNew">—</strong>
+      <small>Ожидают рассмотрения</small>
+    </div>
+    <div class="rr-stat">
+      <span>На рассмотрении</span>
+      <strong id="rrStatReview">—</strong>
+      <small>В работе у администратора</small>
+    </div>
+    <div class="rr-stat">
+      <span>Непрочитанные</span>
+      <strong id="rrStatUnread">—</strong>
+      <small>В загруженных заявках</small>
+    </div>
+  </div>
+
+  <div class="rr-panel">
+    <div class="rr-panel-header">
+      <div>
+        <h3>Список заявок</h3>
+        <p>Все обращения сотрудников вашего ресторана</p>
+      </div>
+      <span id="rrLoadedCount" class="rr-counter">0 загружено</span>
+    </div>
+
+    <div class="rr-filters">
+      <label class="rr-field rr-search">
+        <span>Поиск по названию</span>
+        <input id="rrSearch" type="search"
+               placeholder="Введите название заявки"
+               autocomplete="off">
+      </label>
+
+      <label class="rr-field">
+        <span>Категория</span>
+        <select id="rrCategory">
+          <option value="all">Все категории</option>
+          <option value="product_add">Новый товар</option>
+          <option value="product_change">Изменение товара</option>
+          <option value="other">Прочее</option>
+        </select>
+      </label>
+
+      <label class="rr-field">
+        <span>Статус</span>
+        <select id="rrStatus">
+          <option value="all">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_review">На рассмотрении</option>
+          <option value="approved">Одобрена</option>
+          <option value="completed">Выполнена</option>
+          <option value="rejected">Отклонена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="rrError" class="rr-error" role="alert" hidden></div>
+
+    <div id="rrList" class="rr-list" aria-live="polite">
+      <div class="rr-empty">Загрузка заявок...</div>
+    </div>
+
+    <div class="rr-pagination">
+      <span id="rrPageInfo">—</span>
+      <button id="rrLoadMore" class="rr-btn rr-btn-secondary"
+              type="button" hidden>
+        Загрузить ещё
+      </button>
+    </div>
+  </div>
+  <div id="rrModal" class="rr-modal" hidden>
+    <div class="rr-modal-backdrop" id="rrModalBackdrop"></div>
+    <section class="rr-dialog" role="dialog" aria-modal="true" aria-labelledby="rrModalTitle">
+      <div class="rr-dialog-head"><div><span class="rr-eyebrow">RESTAURANT / NEW REQUEST</span><h3 id="rrModalTitle">Новая заявка</h3></div><button type="button" id="rrClose" class="rr-close" aria-label="Закрыть">×</button></div>
+      <form id="rrCreateForm">
+        <div class="rr-dialog-body">
+          <label class="rr-field"><span>Тип заявки *</span><select id="rrFormCategory" required><option value="product_add">Новый товар</option><option value="product_change">Изменение товара</option><option value="other">Прочее</option></select></label>
+          <label class="rr-field"><span>Название заявки *</span><input id="rrFormTitle" maxlength="180" minlength="3" required placeholder="Краткое название"></label>
+          <label class="rr-field"><span>Описание</span><textarea id="rrFormDescription" maxlength="10000" rows="3" placeholder="Подробности обращения"></textarea></label>
+          <div id="rrNewProductFields" class="rr-form-section">
+            <h4>Данные нового товара</h4>
+            <div class="rr-form-grid">
+              <label class="rr-field"><span>Код iiko *</span><input id="rrProductCode" maxlength="100" placeholder="Например: 0204-P"></label>
+              <label class="rr-field"><span>Наименование *</span><input id="rrProductName" maxlength="250" placeholder="Название товара"></label>
+              <label class="rr-field"><span>Категория товара</span><select id="rrProductCategory"><option value="">Без категории</option></select></label>
+              <label class="rr-field"><span>Единица измерения *</span><select id="rrProductUnit"><option value="pcs">Штуки (шт)</option><option value="kg">Килограммы (кг)</option><option value="l">Литры (л)</option></select></label>
+              <label class="rr-field"><span>В кейсе</span><input id="rrProductCase" type="number" step="0.0001" min="0.0001" max="99999999.9999" placeholder="Не указано"></label>
+              <label class="rr-field"><span>В сливсе</span><input id="rrProductSleeve" type="number" step="0.0001" min="0.0001" max="99999999.9999" placeholder="Не указано"></label>
+            </div>
+          </div>
+          <div id="rrChangeProductFields" class="rr-form-section" hidden>
+            <h4>Изменение существующего товара</h4>
+            <label class="rr-field"><span>Поиск товара</span><input id="rrProductSearch" type="search" placeholder="Код iiko или название"></label>
+            <label class="rr-field"><span>Товар *</span><select id="rrExistingProduct"><option value="">Выберите товар</option></select></label>
+            <p id="rrProductInfo" class="rr-help">Выберите товар, чтобы увидеть текущие значения.</p>
+            <div class="rr-form-grid">
+              <label class="rr-field"><span>Новая категория</span><select id="rrChangeCategory"><option value="">Не изменять</option></select></label>
+              <label class="rr-field"><span>Новая единица</span><select id="rrChangeUnit"><option value="">Не изменять</option><option value="pcs">Штуки</option><option value="kg">Килограммы</option><option value="l">Литры</option></select></label>
+              <label class="rr-field"><span>Новый кейс</span><input id="rrChangeCase" type="number" step="0.0001" min="0.0001" max="99999999.9999" placeholder="Не изменять"></label>
+              <label class="rr-field"><span>Новый сливс</span><input id="rrChangeSleeve" type="number" step="0.0001" min="0.0001" max="99999999.9999" placeholder="Не изменять"></label>
+            </div>
+            <p class="rr-help">Поля без изменения оставьте пустыми. Для удаления значения используйте последующее редактирование заявки.</p>
+          </div>
+          <div class="rr-form-section"><h4>Вложения (необязательно)</h4><label class="rr-field"><span>Фото, PDF, DOCX, XLSX — до 5 файлов по 10 МБ</span><input id="rrFiles" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx"></label><div id="rrFileList" class="rr-file-list"></div><p class="rr-help">Файлы сохраняются после создания заявки как первое сообщение с вложениями.</p></div>
+          <div id="rrFormFeedback" class="rr-form-feedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="rr-dialog-actions"><button id="rrCancelCreate" class="rr-btn rr-btn-secondary" type="button">Отмена</button><button id="rrSubmit" class="rr-btn rr-btn-primary" type="submit">Создать заявку</button></div>
+      </form>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,245 @@
+
+<!-- ==================================================
+     IZAKAZ v0.3.0 — INVENTORY
+     Restaurant Panel
+     ================================================== -->
+
+<section class="ri-page">
+
+  <!-- PAGE HEADER -->
+  <header class="ri-header">
+    <div>
+      <h2>Инвентаризация</h2>
+      <p id="riRestaurantName">
+        Ежедневный подсчёт остатков
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      id="riRefresh"
+    >
+      Обновить
+    </button>
+  </header>
+
+  <!-- ERROR -->
+  <div
+    id="riError"
+    class="ui-error"
+    hidden
+  ></div>
+
+  <!-- CALENDAR SCREEN -->
+  <section id="riCalendarScreen">
+
+    <div class="ri-section-heading">
+      <div>
+        <h3>Выберите дату</h3>
+        <p>
+          Доступны даты текущего месяца.
+          Для пропуска незавершённого дня
+          потребуется PIN-код
+        </p>
+      </div>
+    </div>
+
+    <div class="ri-calendar-card">
+
+      <div class="ri-calendar-heading">
+        <h3 id="riMonthTitle">Месяц</h3>
+
+        <span
+          class="ri-calendar-today"
+          id="riTodayLabel"
+        ></span>
+      </div>
+
+      <div class="ri-weekdays">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Вс</span>
+      </div>
+
+      <div
+        id="riCalendarGrid"
+        class="ri-calendar-grid"
+        aria-label="Календарь инвентаризации"
+      ></div>
+
+    </div>
+
+    <!-- STATUS LEGEND -->
+    <div class="ri-calendar-legend">
+      <span data-ri-legend="not_started">
+        Не начато
+      </span>
+
+      <span data-ri-legend="in_progress">
+        В работе
+      </span>
+
+      <span data-ri-legend="saved">
+        Сохранено
+      </span>
+
+      <span data-ri-legend="completed">
+        Завершено
+      </span>
+
+      <span data-ri-legend="skipped">
+        Пропущено
+      </span>
+    </div>
+
+    <!-- SELECTED DAY -->
+    <div
+      class="ri-selected-day"
+      id="riSelectedDay"
+      hidden
+    >
+      <div class="ri-selected-day-info">
+        <h3 id="riSelectedDateTitle">
+          Выбранная дата
+        </h3>
+
+        <div id="riSelectedDateStatus"></div>
+        <p id="riSelectedDateDescription"></p>
+      </div>
+
+      <div class="ri-selected-day-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="riOpenDay"
+        >
+          Начать инвентаризацию
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="riUnlockDay"
+          hidden
+        >
+          Ввести PIN-код
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- COUNT SCREEN -->
+  <section id="riCountScreen" hidden>
+
+    <div class="ri-count-heading">
+      <button
+        type="button"
+        class="btn btn-outline"
+        id="riBackToCalendar"
+      >
+        ← К календарю
+      </button>
+
+      <div class="ri-count-title">
+        <h3 id="riCountDateTitle">
+          Инвентаризация
+        </h3>
+
+        <div id="riCountStatus"></div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="ri-toolbar">
+
+      <input
+        type="search"
+        id="riProductSearch"
+        class="ri-search"
+        placeholder="Поиск по наименованию"
+        autocomplete="off"
+      />
+
+      <select
+        id="riProductFilter"
+        class="ri-filter"
+      >
+        <option value="all">Все товары</option>
+        <option value="counted">Заполнено</option>
+        <option value="missing">Не заполнено</option>
+      </select>
+
+      <select id="riCategoryFilter" class="ri-filter" aria-label="Категория">
+        <option value="all">Все категории</option>
+      </select>
+
+    </div>
+
+    <!-- PRODUCTS BY CATEGORY -->
+    <div
+      id="riProductsList"
+      class="ri-products-list"
+    ></div>
+
+    <!-- COUNT ACTIONS -->
+    <footer class="ri-count-actions">
+
+      <div class="ri-footer-progress" aria-live="polite">
+        <div class="ri-footer-summary-line">
+          <strong><span id="riCountedProducts">0</span> / <span id="riTotalProducts">0</span> товаров</strong>
+          <strong id="riProgressPercent">0%</strong>
+        </div>
+        <div class="ri-footer-progress-track"><div id="riProgressFill" class="ri-progress-fill" style="width:0%"></div></div>
+        <div class="ri-footer-subline">
+          <span>Не заполнено: <strong id="riMissingProducts">0</strong></span>
+          <span id="riSaveIndicator">Изменения не сохранены</span>
+        </div>
+      </div>
+
+      <div class="ri-action-buttons">
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="riDownloadPdf"
+        >
+          Скачать PDF
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="riSaveInventory"
+        >
+          Сохранить
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="riFinishInventory"
+          disabled
+        >
+          Завершить
+        </button>
+
+      </div>
+
+    </footer>
+
+  </section>
+
+  <!-- EMPTY STATE -->
+  <div
+    id="riEmptyState"
+    class="ri-empty-state"
+    hidden
+  ></div>
+
+</section>

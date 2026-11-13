@@ -1,0 +1,1883 @@
+
+/* IZAKAZ v0.3.0 — Orders Stage 1 */
+
+.ro-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--text, #25282d);
+}
+
+.ro-heading,
+.ro-count-header,
+.ro-count-toolbar,
+.ro-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ro-heading h2,
+.ro-count-header h3 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.ro-heading p,
+.ro-count-header p,
+.ro-intro,
+.ro-bottom p {
+  margin: 4px 0 0;
+  color: var(--muted, #787e87);
+  font-size: 13px;
+}
+
+/* Поставщики */
+
+.ro-supplier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ro-supplier-card {
+  border: 1px solid var(--border, #e3e6eb);
+  border-radius: 15px;
+  padding: 20px;
+  display: grid;
+  gap: 13px;
+  background: var(--card, #fff);
+}
+
+.ro-supplier-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ro-supplier-meta {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.ro-supplier-meta strong {
+  font-size: 14px;
+}
+
+.ro-muted {
+  color: var(--muted, #787e87);
+}
+
+/* Подсчёт остатков */
+
+.ro-count-header {
+  justify-content: flex-start;
+}
+
+.ro-delivery-box {
+  padding: 18px;
+  border: 1px solid var(--border, #e3e6eb);
+  border-radius: 13px;
+  background: var(--card, #fff);
+  display: grid;
+  gap: 10px;
+}
+
+.ro-delivery-box[hidden] {
+  display: none;
+}
+
+.ro-delivery-box p,
+.ro-delivery-box small {
+  margin: 0;
+  color: var(--muted, #787e87);
+}
+
+.ro-delivery-choice {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ro-delivery-choice button.is-selected {
+  background: var(--yellow, #ffc400);
+  color: #171819;
+  border-color: var(--yellow, #ffc400);
+}
+
+.ro-count-toolbar {
+  border: 1px solid var(--border, #e3e6eb);
+  padding: 13px 16px;
+  border-radius: 11px;
+}
+
+.ro-count-toolbar span {
+  font-size: 13px;
+  color: var(--muted, #787e87);
+}
+
+/* ABL — категории */
+
+.ro-categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ro-categories[hidden] {
+  display: none;
+}
+
+.ro-category {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid var(--border, #e3e6eb);
+  background: var(--card, #fff);
+  border-radius: 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: inherit;
+}
+
+.ro-category.is-active {
+  background: #ffc400;
+  border-color: #ffc400;
+  color: #171819;
+}
+
+.ro-category-count {
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(130, 136, 149, 0.1);
+  white-space: nowrap;
+}
+
+.ro-category.is-active .ro-category-count {
+  background: rgba(0, 0, 0, 0.10);
+}
+
+/* Товары */
+
+.ro-products {
+  display: grid;
+  gap: 10px;
+}
+
+.ro-product {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 2fr)
+    repeat(3, minmax(72px, 0.65fr))
+    minmax(90px, 0.8fr);
+  align-items: end;
+  gap: 10px;
+  border: 1px solid var(--border, #e3e6eb);
+  background: var(--card, #fff);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.ro-product-name {
+  font-weight: 700;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ro-product-info {
+  color: var(--muted, #787e87);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.ro-product label {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted, #787e87);
+}
+
+.ro-product .ui-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.ro-total {
+  font-size: 13px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.ro-placeholder {
+  padding: 25px;
+  text-align: center;
+  border: 1px dashed var(--border, #d5d8de);
+  border-radius: 12px;
+  color: var(--muted, #787e87);
+}
+
+/* Нижняя панель */
+
+.ro-bottom {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e3e6eb);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  z-index: 2;
+}
+
+.ro-bottom p {
+  max-width: 570px;
+}
+
+.ro-bottom button {
+  white-space: nowrap;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .ro-supplier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ro-product {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ro-product-name {
+    grid-column: 1 / -1;
+  }
+
+  .ro-total {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .ro-bottom {
+    position: static;
+  }
+
+  .ro-bottom button {
+    width: 100%;
+  }
+
+  .ro-count-header h3 {
+    font-size: 19px;
+  }
+}
+
+
+/* =========================================
+   Orders — Header / Date Picker Alignment
+   ========================================= */
+
+.ro-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Дата заказа — оң жаққа жылжыту */
+.ro-heading > label {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+/* Дата енгізу */
+#roOrderDate {
+  width: 180px !important;
+  min-height: 42px;
+  border-radius: 10px;
+}
+
+/* Обновить батырмасы */
+#roRefresh {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .ro-heading {
+    align-items: flex-start;
+  }
+
+  .ro-heading > label {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  #roOrderDate {
+    flex: 1;
+    width: 100% !important;
+    min-width: 0;
+  }
+}
+
+/* ============================================
+   IZAKAZ v0.3.0
+   COLA — COMPACT STOCK LIST
+   ============================================ */
+
+.ro-products:has(.ro-product--cola) {
+  gap: 5px;
+}
+
+/* Cola: тауар бір ықшам қатарда */
+.ro-product--cola {
+  grid-template-columns:
+    minmax(220px, 2.5fr)
+    repeat(3, minmax(75px, 0.65fr))
+    minmax(95px, 0.8fr);
+
+  gap: 12px;
+  align-items: center;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* Тауар атауы */
+.ro-product--cola .ro-product-name {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* Код және қаптама */
+.ro-product--cola .ro-product-info {
+  font-size: 10px;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+/* Кейс / Сливс / Шт. */
+.ro-product--cola label {
+  gap: 3px;
+  font-size: 10px;
+}
+
+/* Енгізу өрістері */
+.ro-product--cola .ui-input {
+  height: 34px;
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 7px;
+}
+
+/* Жалпы қалдық */
+.ro-product--cola .ro-total {
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 700;
+  justify-content: center;
+}
+
+/* Қате енгізілген мән */
+.ro-product--cola .ui-input.is-invalid {
+  border-color: #d33b3b;
+}
+
+.ro-product--cola .ro-total.is-invalid {
+  color: #d33b3b;
+}
+
+/* Ықшам экрандар */
+@media (max-width: 850px) {
+  .ro-product--cola {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .ro-product--cola > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ro-product--cola .ro-total {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* ============================================
+   COLA STOCK — COUNTING STATUS COLORS
+   ============================================ */
+
+.ro-product--cola {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* Саналған тауар */
+.ro-product--cola.ro-product--counted {
+  background: #e8f6eb;
+  border-color: #8dce9c;
+  border-left: 4px solid #238447;
+}
+
+.ro-product--cola.ro-product--counted .ro-total {
+  color: #238447;
+}
+
+/* Қате енгізілген мән */
+.ro-product--cola.ro-product--error {
+  background: #fff0f0;
+  border-color: #ef9b9b;
+  border-left: 4px solid #c52b2b;
+}
+
+.ro-product--cola.ro-product--error .ro-total {
+  color: #c52b2b;
+}
+
+/* Қараңғы тема */
+[data-theme="dark"] .ro-product--cola.ro-product--counted {
+  background: rgba(35, 132, 71, 0.13);
+  border-color: #348b51;
+}
+
+[data-theme="dark"] .ro-product--cola.ro-product--error {
+  background: rgba(197, 43, 43, 0.12);
+  border-color: #b74545;
+}
+
+/* ==========================================
+   ORDERS — AUTO SAVE STATUS
+   ========================================== */
+
+.ro-save-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 14px;
+
+  border-radius: 9px;
+  border: 1px solid transparent;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.5;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ro-save-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ro-save--idle {
+  color: var(--muted, #787e87);
+  background: var(--card, #fff);
+  border-color: var(--border, #e3e6eb);
+}
+
+.ro-save--saving {
+  color: #8a6400;
+  background: #fff7d9;
+  border-color: #f0df9e;
+}
+
+.ro-save--pending {
+  color: #805d16;
+  background: #fff5e1;
+  border-color: #efdbaf;
+}
+
+.ro-save--synced {
+  color: #237548;
+  background: #e8f6ed;
+  border-color: #a4d8b7;
+}
+
+.ro-save--error {
+  color: #ac3030;
+  background: #fff0f0;
+  border-color: #efb5b5;
+}
+
+/* Dark theme */
+[data-theme="dark"] .ro-save--saving,
+[data-theme="dark"] .ro-save--pending {
+  color: #f3cc72;
+  background: rgba(194, 140, 24, 0.12);
+  border-color: rgba(194, 140, 24, 0.35);
+}
+
+[data-theme="dark"] .ro-save--synced {
+  color: #89d8a3;
+  background: rgba(35, 117, 72, 0.14);
+  border-color: rgba(65, 167, 103, 0.35);
+}
+
+[data-theme="dark"] .ro-save--error {
+  color: #f39a9a;
+  background: rgba(172, 48, 48, 0.13);
+  border-color: rgba(172, 48, 48, 0.35);
+}
+
+/* ==========================================
+   ORDERS — CALCULATION VIEW
+   ========================================== */
+
+.ro-calculation-product {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+  background: var(--card, #fff);
+}
+
+.ro-calculation-heading h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.ro-calculation-heading > span {
+  color: var(--muted, #858585);
+  font-size: 12px;
+}
+
+.ro-calc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ro-calc-metric {
+  padding: 13px;
+  border-radius: 9px;
+  background: var(--surface, #f5f6f8);
+}
+
+.ro-calc-metric-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--muted, #777);
+}
+
+.ro-calc-metric-value {
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.ro-calc-metric-value small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ro-calc-forecast-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ro-calc-forecast-heading h4 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .6px;
+}
+
+.ro-calc-forecast-heading > span {
+  color: var(--muted, #858585);
+  font-size: 11px;
+}
+
+.ro-calc-days {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.ro-calc-day {
+  flex: 1 0 125px;
+  min-width: 125px;
+  padding: 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  background: var(--surface, #f7f8fa);
+}
+
+.ro-calc-day--delivery {
+  border-color: #e1b343;
+  background: rgba(238, 184, 53, .09);
+}
+
+.ro-calc-day--negative
+.ro-calc-day-balance {
+  color: #d33b3b;
+}
+
+.ro-calc-day-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 17px;
+  font-size: 12px;
+}
+
+.ro-calc-day-header span,
+.ro-calc-day-label,
+.ro-calc-day-unit {
+  color: var(--muted, #777);
+  font-size: 10px;
+}
+
+.ro-calc-day-label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.ro-calc-day-balance {
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.ro-calc-day-unit {
+  margin-left: 4px;
+}
+
+.ro-calc-day-usage,
+.ro-calc-day-incoming,
+.ro-calc-day-delivery {
+  margin-top: 12px;
+  font-size: 10px;
+}
+
+.ro-calc-day-incoming {
+  color: #22814b;
+  font-weight: 650;
+}
+
+.ro-calc-day-delivery {
+  color: #9b710c;
+  font-weight: 700;
+}
+
+.ro-calc-order-footer {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+
+.ro-calc-recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ro-calc-recommendation span,
+.ro-calc-case-control span {
+  font-size: 11px;
+  color: var(--muted, #777);
+}
+
+.ro-calc-recommendation strong {
+  font-size: 24px;
+}
+
+.ro-calc-case-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 140px;
+}
+
+.ro-calc-case-input {
+  width: 100%;
+  text-align: center;
+}
+
+.ro-calc-case-input.is-invalid {
+  border-color: #d33b3b;
+}
+
+.ro-calc-warning {
+  margin: 0;
+  font-size: 12px;
+  color: #c53b3b;
+}
+
+@media (max-width: 650px) {
+  .ro-calculation-product {
+    padding: 14px;
+  }
+
+  .ro-calc-metrics {
+    gap: 6px;
+  }
+
+  .ro-calc-metric {
+    padding: 9px;
+  }
+
+  .ro-calc-metric-value {
+    font-size: 16px;
+  }
+
+  .ro-calc-order-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ro-calc-case-control {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================
+   IZAKAZ ORDERS — CALCULATION V2
+   ========================================== */
+
+.ro-v2-product {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 23px;
+
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e3e6eb);
+  border-radius: 17px;
+}
+
+/* HEADER */
+
+.ro-v2-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ro-v2-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ro-v2-identity h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.ro-v2-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--muted, #8a91a0);
+  font-size: 12px;
+}
+
+/* ORDER BOX */
+
+.ro-v2-order-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+
+  flex: 0 0 180px;
+  padding: 15px 19px;
+
+  border: 1px solid #e7ad12;
+  border-radius: 16px;
+  background: #fff2c9;
+
+  color: #171717;
+}
+
+.ro-v2-order-label {
+  font-size: 11px;
+  letter-spacing: .4px;
+  color: #936800;
+}
+
+.ro-v2-order-input-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.ro-v2-case-input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid #d4ab36;
+  border-radius: 0;
+  outline: none;
+
+  background: transparent;
+  color: #161616;
+
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.ro-v2-case-input:focus {
+  border-bottom: 2px solid #b17c00;
+}
+
+.ro-v2-case-input.is-invalid {
+  border-bottom-color: #d33b3b;
+}
+
+.ro-v2-case-unit {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.ro-v2-order-volume {
+  font-size: 12px;
+  color: #966b00;
+}
+
+/* METRICS */
+
+.ro-v2-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ro-v2-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 16px;
+  min-width: 0;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface, #f5f6f8);
+}
+
+.ro-v2-metric-label {
+  color: var(--muted, #8a91a0);
+  font-size: 12px;
+}
+
+.ro-v2-metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.ro-v2-metric-value small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ro-v2-metric--accent {
+  border-color: #e7ad12;
+  background: #fff7df;
+  color: #875f00;
+}
+
+.ro-v2-metric--negative {
+  border-color: #ed9f9f;
+  background: #fff0f0;
+  color: #bd3333;
+}
+
+/* FORECAST */
+
+.ro-v2-forecast-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ro-v2-forecast-heading h4 {
+  margin: 0;
+  color: var(--muted, #798395);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.ro-v2-forecast-heading > span {
+  color: var(--muted, #8a91a0);
+  font-size: 11px;
+}
+
+.ro-v2-days {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.ro-v2-day {
+  display: flex;
+  flex: 1 0 180px;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 160px;
+  min-height: 164px;
+  padding: 15px;
+
+  border: 1px solid var(--border, #e3e6eb);
+  border-radius: 13px;
+  background: var(--surface, #f7f8fa);
+}
+
+.ro-v2-day--delivery {
+  border-color: #e7ad12;
+  background: #fff8e6;
+}
+
+.ro-v2-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ro-v2-day-head strong {
+  font-size: 13px;
+}
+
+.ro-v2-day-head span,
+.ro-v2-day-label {
+  color: var(--muted, #8a91a0);
+  font-size: 11px;
+}
+
+.ro-v2-day-balance {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.ro-v2-day-balance strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ro-v2-day-balance small {
+  font-size: 11px;
+}
+
+.ro-v2-day--negative
+.ro-v2-day-balance strong {
+  color: #cf3434;
+}
+
+.ro-v2-day-usage {
+  margin-top: auto;
+  color: var(--muted, #798395);
+  font-size: 11px;
+}
+
+.ro-v2-day-incoming {
+  color: #27864e;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ro-v2-day-order {
+  color: #a46f00;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ro-v2-warning {
+  padding: 12px 15px;
+  border: 1px solid #efc98b;
+  border-radius: 10px;
+  background: #fff7e8;
+
+  color: #8b5500;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ro-v2-warning[hidden],
+.ro-v2-day-incoming[hidden],
+.ro-v2-day-order[hidden] {
+  display: none;
+}
+
+/* DARK THEME */
+
+[data-theme="dark"] .ro-v2-order-box,
+[data-theme="dark"] .ro-v2-day--delivery,
+[data-theme="dark"] .ro-v2-metric--accent {
+  background: #3b3016;
+  color: #f2cf78;
+}
+
+[data-theme="dark"] .ro-v2-case-input {
+  color: #fff;
+}
+
+[data-theme="dark"] .ro-v2-metric--negative {
+  background: #3c2020;
+  color: #ff9e9e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .ro-v2-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .ro-v2-product {
+    padding: 14px;
+  }
+
+  .ro-v2-header {
+    flex-direction: column;
+  }
+
+  .ro-v2-order-box {
+    width: 100%;
+    flex: auto;
+  }
+
+  .ro-v2-day {
+    flex-basis: 155px;
+    min-width: 155px;
+  }
+}
+
+
+
+/* ==========================================
+   IZAKAZ ORDERS — COLLAPSIBLE PRODUCTS
+   ========================================== */
+
+.ro-v3-product {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.ro-v3-product:hover {
+  border-color: #d3d7dd;
+}
+
+.ro-v3-product--expanded {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .035);
+}
+
+/* Collapsed summary */
+
+.ro-v3-summary {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 1.7fr)
+    minmax(175px, .8fr)
+    minmax(125px, .6fr)
+    auto;
+  gap: 20px;
+  align-items: center;
+
+  min-height: 76px;
+  padding: 15px 22px;
+}
+
+.ro-v3-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ro-v3-identity h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.ro-v3-code {
+  font-size: 11px;
+  color: var(--muted, #88909c);
+}
+
+.ro-v3-summary-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted, #727b89);
+}
+
+.ro-v3-info-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ro-v3-summary-quantity {
+  color: var(--text, #222);
+  font-weight: 700;
+}
+
+/* Toggle */
+
+.ro-v3-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 112px;
+  min-height: 36px;
+  padding: 8px 13px;
+
+  border: 1px solid #e6b83e;
+  border-radius: 9px;
+  background: #fff7de;
+  color: #624800;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+  transition:
+    background .15s ease,
+    border-color .15s ease;
+}
+
+.ro-v3-toggle:hover {
+  background: #ffedb5;
+  border-color: #dca800;
+}
+
+.ro-v3-toggle:focus-visible {
+  outline: 2px solid #e5ad17;
+  outline-offset: 3px;
+}
+
+/* Expanded content */
+
+.ro-v3-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  padding: 22px;
+
+  border-top: 1px solid
+    var(--border, #e3e6eb);
+}
+
+.ro-v3-details[hidden] {
+  display: none !important;
+}
+
+.ro-v3-details-top {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+}
+
+.ro-v3-details-top .ro-v2-metrics {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+}
+
+.ro-v3-details-top .ro-v2-order-box {
+  flex: 0 0 180px;
+}
+
+.ro-v3-details .ro-v2-day {
+  min-height: 170px;
+}
+
+/* Mobile / tablet */
+
+@media (max-width: 1100px) {
+  .ro-v3-summary {
+    grid-template-columns:
+      minmax(180px, 1.4fr)
+      minmax(145px, 1fr)
+      auto;
+    gap: 12px;
+  }
+
+  .ro-v3-summary-quantity {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ro-v3-summary .ro-v3-toggle {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .ro-v3-details-top {
+    flex-direction: column-reverse;
+  }
+
+  .ro-v3-details-top .ro-v2-order-box {
+    align-self: flex-end;
+    flex: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .ro-v3-summary {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .ro-v3-identity {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ro-v3-summary-info {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ro-v3-summary-quantity {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .ro-v3-summary .ro-v3-toggle {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    min-width: 95px;
+  }
+
+  .ro-v3-details {
+    padding: 14px;
+  }
+
+  .ro-v3-details-top .ro-v2-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ro-v3-details-top .ro-v2-order-box {
+    align-self: stretch;
+  }
+}
+/* ==========================================
+   IZAKAZ — CALCULATION METRIC CARDS FIX
+   ========================================== */
+
+/* Four metric cards in expanded product */
+.ro-v3-details-top .ro-v2-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Default gray metric cards */
+.ro-v3-details-top .ro-v2-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 130px;
+  padding: 18px 20px;
+
+  background: #f4f5f7;
+  border: 1px solid #edf0f3;
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+/* Labels */
+.ro-v3-details-top .ro-v2-metric-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #7e8796;
+}
+
+/* Numeric values */
+.ro-v3-details-top .ro-v2-metric-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.25;
+  color: #171b23;
+  font-variant-numeric: tabular-nums;
+}
+
+.ro-v3-details-top .ro-v2-metric-value small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #657080;
+}
+
+/* Final balance: yellow */
+.ro-v3-details-top .ro-v2-metric--accent {
+  background: #fff7df;
+  border: 1px solid #e7ad12;
+}
+
+.ro-v3-details-top
+.ro-v2-metric--accent .ro-v2-metric-value {
+  color: #976900;
+}
+
+/* Negative final balance: red */
+.ro-v3-details-top .ro-v2-metric--negative {
+  background: #fff0f0;
+  border-color: #e99a9a;
+}
+
+.ro-v3-details-top
+.ro-v2-metric--negative .ro-v2-metric-value {
+  color: #c93434;
+}
+
+/* Keep order box aligned */
+.ro-v3-details-top .ro-v2-order-box {
+  flex: 0 0 180px;
+  min-height: 130px;
+  justify-content: center;
+}
+
+/* Dark theme */
+[data-theme="dark"]
+.ro-v3-details-top .ro-v2-metric {
+  background: #292d34;
+  border-color: #3c424b;
+}
+
+[data-theme="dark"]
+.ro-v3-details-top .ro-v2-metric-value {
+  color: #f5f6f8;
+}
+
+[data-theme="dark"]
+.ro-v3-details-top .ro-v2-metric--accent {
+  background: #3b3016;
+  border-color: #e7ad12;
+}
+
+[data-theme="dark"]
+.ro-v3-details-top
+.ro-v2-metric--accent .ro-v2-metric-value {
+  color: #f2cf78;
+}
+
+[data-theme="dark"]
+.ro-v3-details-top .ro-v2-metric--negative {
+  background: #3c2020;
+  border-color: #b74545;
+}
+
+[data-theme="dark"]
+.ro-v3-details-top
+.ro-v2-metric--negative .ro-v2-metric-value {
+  color: #ff9e9e;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .ro-v3-details-top .ro-v2-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .ro-v3-details-top .ro-v2-metric {
+    min-height: 105px;
+    padding: 13px;
+  }
+
+  .ro-v3-details-top .ro-v2-metric-value {
+    font-size: 19px;
+  }
+
+  .ro-v3-details-top .ro-v2-order-box {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   ORDERS — FIXED CONFIRMATION FOOTER
+   ========================================== */
+
+#roCalcFooter {
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e5eb;
+    border-radius: 14px 14px 0 0;
+
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Main summary container */
+#roCalcFooter .ro-confirm-summary {
+    display: flex !important;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px !important;
+
+    width: 100%;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* Summary title */
+#roCalcFooter .ro-confirm-summary > h3 {
+    margin: 0;
+    flex-shrink: 0;
+
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Metrics */
+#roCalcFooter .ro-confirm-summary > div {
+    display: flex !important;
+    flex: 1;
+    gap: 12px !important;
+    min-width: 0;
+}
+
+#roCalcFooter .ro-confirm-summary > div > div {
+    flex: 1;
+    min-width: 0;
+
+    padding: 8px 12px !important;
+    border-radius: 9px;
+}
+
+#roCalcFooter .ro-confirm-summary > div > div > div {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+#roCalcFooter .ro-confirm-summary > div strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+}
+
+/* Hide the explanatory text in compact footer */
+#roCalcFooter .ro-confirm-summary > p {
+    display: none;
+}
+
+/* Confirm button */
+#roCalcFooter .ro-confirm-summary > button {
+    flex-shrink: 0;
+
+    min-width: 190px;
+    min-height: 44px;
+
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 10px;
+
+    background: #ffbc00;
+    color: #141414;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#roCalcFooter .ro-confirm-summary > button:hover {
+    background: #eaae00;
+}
+
+/* Tablets */
+@media (max-width: 1100px) {
+    #roCalcFooter .ro-confirm-summary {
+        flex-wrap: wrap;
+    }
+
+    #roCalcFooter .ro-confirm-summary > div {
+        order: 2;
+        flex-basis: 100%;
+    }
+
+    #roCalcFooter .ro-confirm-summary > button {
+        margin-left: auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #roCalcFooter {
+        padding: 10px;
+    }
+
+    #roCalcFooter .ro-confirm-summary {
+        gap: 10px !important;
+    }
+
+    #roCalcFooter .ro-confirm-summary > div {
+        flex-wrap: wrap;
+        gap: 6px !important;
+    }
+
+    #roCalcFooter .ro-confirm-summary > div > div {
+        flex: 1 1 40%;
+    }
+
+    #roCalcFooter .ro-confirm-summary > button {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ==========================================
+   ORDER CONFIRMATION MODAL
+   ========================================== */
+
+.ro-confirm-modal,
+.ro-confirm-dialog,
+[role="dialog"].ro-confirmation {
+    width: min(480px, calc(100vw - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+    color: #202734;
+}
+
+/* Заголовок */
+.ro-confirm-modal h2,
+.ro-confirm-dialog h2,
+[role="dialog"].ro-confirmation h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+/* Текст */
+.ro-confirm-modal p,
+.ro-confirm-dialog p,
+[role="dialog"].ro-confirmation p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Кнопки */
+.ro-confirm-modal button,
+.ro-confirm-dialog button,
+[role="dialog"].ro-confirmation button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+
+.ro-confirm-modal button:last-child,
+.ro-confirm-dialog button:last-child,
+[role="dialog"].ro-confirmation button:last-child {
+    background: #ffbc00;
+    border: 1px solid #ffbc00;
+    color: #171717;
+}
+
+.ro-confirm-modal button:last-child:hover,
+.ro-confirm-dialog button:last-child:hover,
+[role="dialog"].ro-confirmation button:last-child:hover {
+    background: #e9ac00;
+}
+
+.ro-confirm-modal button:disabled,
+.ro-confirm-dialog button:disabled,
+[role="dialog"].ro-confirmation button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .ro-confirm-modal,
+    .ro-confirm-dialog,
+    [role="dialog"].ro-confirmation {
+        padding: 20px;
+        border-radius: 14px;
+    }
+}
+
+
+
+/* ==========================================
+   IZAKAZ v0.3.0
+   ABL STOCK COLORS + COMPACT CALCULATION
+   ========================================== */
+
+/* 1. ABL — COUNTING STATUS */
+
+.ro-product:not(.ro-product--cola) {
+    transition:
+        background-color .18s ease,
+        border-color .18s ease;
+}
+
+.ro-product:not(.ro-product--cola).ro-product--counted {
+    background: #e8f6eb;
+    border-color: #8dce9c;
+    border-left: 4px solid #238447;
+}
+
+.ro-product:not(.ro-product--cola).ro-product--counted .ro-total {
+    color: #238447;
+}
+
+.ro-product:not(.ro-product--cola).ro-product--error {
+    background: #fff0f0;
+    border-color: #ef9b9b;
+    border-left: 4px solid #c52b2b;
+}
+
+.ro-product:not(.ro-product--cola).ro-product--error .ro-total {
+    color: #c52b2b;
+}
+
+[data-theme="dark"]
+.ro-product:not(.ro-product--cola).ro-product--counted {
+    background: rgba(35, 132, 71, .13);
+    border-color: #348b51;
+}
+
+[data-theme="dark"]
+.ro-product:not(.ro-product--cola).ro-product--error {
+    background: rgba(197, 43, 43, .12);
+    border-color: #b74545;
+}
+
+
+/* 2. PREVENT PAGE-WIDE HORIZONTAL OVERFLOW */
+
+#roCalculationScreen,
+#roCalcList,
+#roCalcList .ro-v3-product,
+#roCalcList .ro-v3-details {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#roCalcList .ro-v3-product {
+    width: 100%;
+}
+
+
+/* 3. COMPACT EXPANDED CONTENT */
+
+#roCalcList .ro-v3-details {
+    gap: 14px;
+    padding: 15px 18px;
+}
+
+#roCalcList .ro-v3-details-top {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+}
+
+#roCalcList .ro-v3-details-top .ro-v2-metrics {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    min-width: 0;
+}
+
+#roCalcList .ro-v3-details-top .ro-v2-metric {
+    min-height: 90px;
+    padding: 12px 14px;
+    gap: 7px;
+}
+
+#roCalcList .ro-v3-details-top .ro-v2-metric-label {
+    font-size: 11px;
+}
+
+#roCalcList .ro-v3-details-top .ro-v2-metric-value {
+    font-size: 19px;
+}
+
+#roCalcList .ro-v3-details-top .ro-v2-order-box {
+    flex: 0 0 165px;
+    min-width: 0;
+    min-height: 90px;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+#roCalcList .ro-v2-case-input {
+    font-size: 29px;
+}
+
+
+/* 4. FORECAST — INTERNAL HORIZONTAL SCROLL */
+
+#roCalcList .ro-v2-days {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 9px;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+}
+
+#roCalcList .ro-v2-day {
+    flex: 0 0 135px;
+    width: 135px;
+    min-width: 135px;
+    min-height: 135px;
+    padding: 10px 12px;
+    gap: 5px;
+    border-radius: 10px;
+}
+
+#roCalcList .ro-v2-day-head {
+    margin-bottom: 3px;
+}
+
+#roCalcList .ro-v2-day-balance strong {
+    font-size: 20px;
+}
+
+#roCalcList .ro-v2-day-usage,
+#roCalcList .ro-v2-day-incoming,
+#roCalcList .ro-v2-day-order {
+    font-size: 10px;
+}
+
+
+/* 5. RESPONSIVE */
+
+@media (max-width: 1050px) {
+    #roCalcList .ro-v3-details-top .ro-v2-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    #roCalcList .ro-v3-details-top {
+        flex-direction: column-reverse;
+    }
+
+    #roCalcList .ro-v3-details-top .ro-v2-order-box {
+        flex: none;
+        width: 100%;
+    }
+
+    #roCalcList .ro-v3-details {
+        padding: 12px;
+    }
+
+    #roCalcList .ro-v2-day {
+        flex-basis: 125px;
+        width: 125px;
+        min-width: 125px;
+    }
+}

@@ -1,0 +1,101 @@
+
+<section class="restaurants-page">
+
+  <div class="content-heading">
+    <div>
+      <h2>Рестораны</h2>
+      <p>Управление ресторанами системы IZAKAZ</p>
+    </div>
+
+    <button
+      id="restaurantAddBtn"
+      class="btn btn-primary"
+      type="button">
+      + Добавить ресторан
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+
+  <div class="ui-stats-grid">
+
+    <div class="stat-card">
+      <span>Всего ресторанов</span>
+      <strong id="restaurantStatTotal">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Активные</span>
+      <strong id="restaurantStatActive">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Неактивные</span>
+      <strong id="restaurantStatInactive">—</strong>
+    </div>
+
+  </div>
+
+  <!-- RESTAURANT TABLE -->
+
+  <section class="panel">
+
+    <div class="ui-toolbar">
+
+      <input
+        id="restaurantSearch"
+        class="ui-input ui-toolbar-grow"
+        type="search"
+        placeholder="Поиск по коду или названию..."
+        aria-label="Поиск ресторана">
+
+      <select
+        id="restaurantStatusFilter"
+        class="ui-select restaurant-filter"
+        aria-label="Статус ресторана">
+        <option value="all">Все статусы</option>
+        <option value="active">Активные</option>
+        <option value="inactive">Неактивные</option>
+      </select>
+
+      <button
+        id="restaurantRefreshBtn"
+        class="btn btn-outline"
+        type="button">
+        Обновить
+      </button>
+
+    </div>
+
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <thead>
+          <tr>
+            <th>Код</th>
+            <th>Название ресторана</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+
+        <tbody id="restaurantTableBody"></tbody>
+      </table>
+    </div>
+
+    <div
+      id="restaurantEmpty"
+      class="ui-empty"
+      hidden>
+      Рестораны не найдены
+    </div>
+
+    <div
+      id="restaurantListError"
+      class="ui-error"
+      role="alert"
+      hidden>
+    </div>
+
+  </section>
+
+</section>

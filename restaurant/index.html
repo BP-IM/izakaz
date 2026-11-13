@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+
+  <title>IZAKAZ — Restaurant Panel</title>
+
+  <!-- Favicon -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="../assets/images/izakaz-icon.png"
+  >
+
+  <!-- Restaurant Panel CSS -->
+  <link
+    rel="stylesheet"
+    href="./shared/css/layout.css"
+  >
+  <link
+    rel="stylesheet"
+    href="./shared/css/components.css"
+  >
+  <link
+    rel="stylesheet"
+    href="./shared/css/restaurant.css"
+  >
+</head>
+
+<body>
+
+  <!-- ==========================================
+       RESTAURANT APPLICATION
+       ========================================== -->
+
+  <div
+    id="restaurantApp"
+    class="admin-app restaurant-app"
+    hidden
+  >
+
+    <!-- ========================================
+         SIDEBAR
+         ======================================== -->
+
+    <aside
+      class="sidebar"
+      id="sidebar"
+    >
+
+      <!-- Logo -->
+      <div class="sidebar-brand">
+
+        <img
+          src="../assets/images/izakaz-logo.png"
+          alt="IZAKAZ"
+        >
+
+        <span class="brand-label">
+          RESTAURANT
+        </span>
+
+      </div>
+
+      <!-- Navigation -->
+      <nav
+        id="sidebarMenu"
+        class="sidebar-menu"
+        aria-label="Главное меню"
+      ></nav>
+
+      <!-- Sidebar Bottom -->
+      <div class="sidebar-bottom">
+
+        <!-- User Information -->
+        <div class="sidebar-user">
+
+          <span
+            id="userAvatar"
+            class="user-avatar"
+          >
+            R
+          </span>
+
+          <div class="user-details">
+
+            <strong id="userName">
+              Сотрудник
+            </strong>
+
+            <small id="userRestaurant">
+              Ресторан
+            </small>
+
+          </div>
+
+        </div>
+
+        <!-- Logout -->
+        <button
+          id="logoutBtn"
+          class="logout-btn"
+          type="button"
+        >
+
+          <span class="logout-icon">
+            ↪
+          </span>
+
+          <span class="logout-label">
+            Выйти
+          </span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ========================================
+         MAIN LAYOUT
+         ======================================== -->
+
+    <div class="main-layout">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <!-- Sidebar Toggle -->
+          <button
+            id="sidebarToggle"
+            class="sidebar-toggle"
+            type="button"
+            aria-label="Меню"
+            aria-expanded="true"
+            aria-controls="sidebar"
+          >
+            ☰
+          </button>
+
+          <!-- Page Title -->
+          <div class="topbar-title">
+
+            <h1 id="headerTitle">
+              Главная
+            </h1>
+
+            <span id="headerSubtitle">
+              Панель ресторана
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+          <span class="version">
+            v0.3.0
+          </span>
+
+          <span class="role-badge">
+            RESTAURANT
+          </span>
+
+        </div>
+
+      </header>
+
+      <!-- ======================================
+           DYNAMIC PAGE CONTENT
+           ====================================== -->
+
+      <main
+        id="mainContent"
+        class="main-content"
+      >
+
+        <!-- Loading Indicator -->
+        <div
+          id="pageLoader"
+          class="page-loader"
+          role="status"
+          aria-live="polite"
+        >
+
+          <div class="spinner"></div>
+
+          <strong>
+            Загрузка...
+          </strong>
+
+        </div>
+
+        <!-- Dynamic Module Container -->
+        <div
+          id="pageContent"
+          class="page-content"
+          hidden
+        ></div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       MOBILE SIDEBAR OVERLAY
+       ========================================== -->
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+    hidden
+  ></div>
+
+  <!-- ==========================================
+       FATAL ERROR SCREEN
+       ========================================== -->
+
+  <div
+    id="restaurantFatal"
+    class="restaurant-fatal"
+    role="alert"
+    hidden
+  ></div>
+
+  <!-- ==========================================
+       JAVASCRIPT
+       ========================================== -->
+
+  <!-- Supabase Library -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+  ></script>
+
+  <!-- Shared Supabase Client -->
+  <script
+    src="../shared/js/supabase-config.js"
+  ></script>
+
+  <!-- Shared Authentication -->
+  <script
+    src="../shared/js/auth-service.js"
+  ></script>
+
+  <!-- Restaurant Navigation -->
+  <script
+    src="./shared/js/navigation-config.js"
+  ></script>
+
+  <!-- Restaurant Page Loader -->
+  <script
+    src="./shared/js/page-loader.js"
+  ></script>
+
+  <script src="./shared/js/ui.js"></script>
+
+  <!-- Restaurant Application -->
+  <script
+    src="./shared/js/restaurant-app.js"
+  ></script>
+
+</body>
+</html>

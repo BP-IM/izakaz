@@ -1,0 +1,115 @@
+
+<section class="audit-page">
+  <div class="content-heading">
+    <div>
+      <h1>История действий</h1>
+      <p>Журнал изменений системы IZAKAZ</p>
+    </div>
+    <button id="auditRefresh" class="audit-button" type="button">
+      Обновить
+    </button>
+  </div>
+
+  <div class="audit-stats">
+    <div class="stat-card">
+      <span>Всего записей</span>
+      <strong id="auditTotal">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>За последние 24 часа</span>
+      <strong id="auditToday">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Загружено</span>
+      <strong id="auditLoaded">—</strong>
+    </div>
+  </div>
+
+  <div class="panel audit-filters-panel">
+    <div class="audit-filters-grid">
+      <label class="ui-field">
+        <span>Раздел</span>
+        <select id="auditModule" class="ui-select">
+          <option value="all">Все разделы</option>
+          <option value="employees">Сотрудники</option>
+          <option value="products">Товары</option>
+          <option value="schedules">График поставок</option>
+          <option value="other">Прочее</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Ресторан</span>
+        <select id="auditRestaurant" class="ui-select">
+          <option value="all">Все рестораны</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Действие</span>
+        <select id="auditAction" class="ui-select">
+          <option value="all">Все действия</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Исполнитель</span>
+        <select id="auditActor" class="ui-select">
+          <option value="all">Все пользователи</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Дата с</span>
+        <input id="auditDateFrom" type="date" class="ui-input">
+      </label>
+
+      <label class="ui-field">
+        <span>Дата по</span>
+        <input id="auditDateTo" type="date" class="ui-input">
+      </label>
+    </div>
+
+    <div class="audit-search-row">
+      <input
+        id="auditSearch"
+        class="ui-input"
+        type="search"
+        placeholder="Поиск в загруженных записях..."
+      >
+      <button id="auditReset" class="audit-button" type="button">
+        Сбросить фильтры
+      </button>
+    </div>
+  </div>
+
+  <div id="auditError" class="ui-error" hidden></div>
+
+  <div class="panel audit-history-panel">
+    <div class="audit-history-heading">
+      <div>
+        <h2>Лента событий</h2>
+        <p id="auditResultInfo">
+          Загрузка истории...
+        </p>
+      </div>
+    </div>
+
+    <div id="auditList" class="audit-list"></div>
+
+    <div id="auditEmpty" class="ui-empty" hidden>
+      Записей по выбранным фильтрам нет.
+    </div>
+
+    <div class="audit-pagination">
+      <button
+        id="auditLoadMore"
+        class="audit-button"
+        type="button"
+        hidden
+      >
+        Показать ещё 50
+      </button>
+    </div>
+  </div>
+</section>

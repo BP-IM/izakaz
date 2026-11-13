@@ -1,0 +1,119 @@
+
+<!-- IZAKAZ 8.2.1 — Restaurant Dashboard -->
+
+<section class="rd-welcome">
+  <div>
+    <span class="rd-eyebrow">IZAKAZ RESTAURANT</span>
+    <h2 id="rdRestaurantName">Загрузка ресторана...</h2>
+    <p id="rdEmployeeName">Загрузка сотрудника...</p>
+  </div>
+
+  <button
+    id="rdRefresh"
+    class="btn btn-outline"
+    type="button"
+  >
+    Обновить
+  </button>
+</section>
+
+<section class="rd-stats" aria-label="Статистика заявок">
+
+  <article class="rd-stat">
+    <span>Всего заявок</span>
+    <strong id="rdTotalRequests">—</strong>
+    <small>По вашему ресторану</small>
+  </article>
+
+  <article class="rd-stat">
+    <span>На рассмотрении</span>
+    <strong id="rdReviewRequests">—</strong>
+    <small>Ожидают решения администратора</small>
+  </article>
+
+  <article class="rd-stat">
+    <span>Новые сообщения</span>
+    <strong id="rdUnreadMessages">—</strong>
+    <small>Непрочитанные сообщения</small>
+  </article>
+
+</section>
+
+<section class="rd-section">
+
+  <div class="rd-section-heading">
+    <div>
+      <h3>Быстрые действия</h3>
+      <p>Основные операции ресторана</p>
+    </div>
+  </div>
+
+  <div class="rd-actions">
+
+    <button class="rd-action" data-target="orders" type="button">
+      <span class="rd-action-icon">▤</span>
+      <span class="rd-action-content">
+        <strong>Заказы</strong>
+        <small>Заказы ABL/Cola </small>
+      </span>
+      <span class="rd-action-arrow">→</span>
+    </button>
+
+    <button class="rd-action" data-target="deliveries" type="button">
+      <span class="rd-action-icon">▣</span>
+      <span class="rd-action-content">
+        <strong>Поставки</strong>
+        <small>Просмотр и редактирование поставок</small>
+      </span>
+      <span class="rd-action-arrow">→</span>
+    </button>
+
+    <button class="rd-action" data-target="inventory" type="button">
+      <span class="rd-action-icon">▦</span>
+      <span class="rd-action-content">
+        <strong>Инвентаризация</strong>
+        <small>Ежедневный подсчет остатков</small>
+      </span>
+      <span class="rd-action-arrow">→</span>
+    </button>
+
+    <button class="rd-action" data-target="requests" type="button">
+      <span class="rd-action-icon">☷</span>
+      <span class="rd-action-content">
+        <strong>Создать заявку</strong>
+        <small>Обращение к администратору по вопросам</small>
+      </span>
+      <span class="rd-action-arrow">→</span>
+    </button>
+
+  </div>
+
+</section>
+
+<section class="rd-section">
+
+  <div class="rd-section-heading">
+    <div>
+      <h3>Последние заявки</h3>
+      <p>Ответы администратора и статус заявок</p>
+    </div>
+    <span id="rdRequestsCount" class="rd-count">—</span>
+  </div>
+
+  <div id="rdRequestList" class="rd-request-list">
+    <div class="rd-empty">Загрузка заявок...</div>
+  </div>
+
+</section>
+
+<div
+  id="rdError"
+  class="rd-error"
+  role="alert"
+  hidden
+></div>
+
+<div class="rd-footer">
+  <span id="rdLastUpdated">Данные загружаются...</span>
+  <span>IZAKAZ v0.3.0</span>
+</div>

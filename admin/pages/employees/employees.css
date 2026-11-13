@@ -1,0 +1,61 @@
+
+/* IZAKAZ v0.3.0 — Employees Specific */
+
+.employees-page .employee-filter {
+  width: 175px;
+  flex: 0 0 175px;
+}
+
+.employees-page .employee-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.employees-page .employee-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #fff3c9;
+  color: #806100;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.employees-page .employee-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.employees-page .employee-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.employees-page .employee-restaurant {
+  font-weight: 600;
+}
+
+.employees-page .employee-restaurant-code {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .employees-page .employee-filter {
+    width: auto;
+    flex: 1 1 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .employees-page .ui-table {
+    min-width: 650px;
+  }
+}

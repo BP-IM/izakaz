@@ -1,0 +1,2719 @@
+
+/* ==========================================================
+   IZAKAZ v0.3.0 — RESTAURANT SETTINGS
+   8.4.1 + 8.4.2
+
+   Uses shared design system:
+   components.css / layout.css / restaurant.css
+
+   Only Settings-specific layout and components.
+   ========================================================== */
+
+/* ==========================================================
+   1. PAGE
+   ========================================================== */
+
+.rs-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  color: var(--text);
+}
+
+.rs-page *,
+.rs-page *::before,
+.rs-page *::after {
+  box-sizing: border-box;
+}
+
+.rs-page button,
+.rs-page input,
+.rs-page select {
+  font: inherit;
+}
+
+.rs-page [hidden] {
+  display: none !important;
+}
+
+/* ==========================================================
+   2. PAGE HEADER
+   ========================================================== */
+
+.rs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.rs-heading h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+}
+
+.rs-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   3. CURRENT RESTAURANT
+   ========================================================== */
+
+.rs-context {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 22px;
+  padding: 18px 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: 0 8px 30px rgba(20, 22, 25, 0.04);
+}
+
+.rs-context-icon {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  border-radius: 11px;
+  background: #fff4cf;
+  color: #8c6900;
+
+  font-size: 23px;
+}
+
+.rs-context > div {
+  min-width: 0;
+}
+
+.rs-context-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rs-context strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   4. SETTINGS TABS
+   ========================================================== */
+
+.rs-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  padding: 6px;
+  margin-bottom: 22px;
+
+  background: #edf0f3;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 1 0;
+  min-width: 120px;
+  min-height: 43px;
+
+  padding: 10px 15px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #69717c;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.rs-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text);
+}
+
+.rs-tab.active {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: 0 2px 7px rgba(20, 22, 25, 0.06);
+}
+
+.rs-tab:focus-visible {
+  outline: 3px solid rgba(255, 196, 0, 0.28);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   5. SETTINGS PANELS
+   ========================================================== */
+
+.rs-panels {
+  min-width: 0;
+}
+
+.rs-panel {
+  min-width: 0;
+  min-height: 350px;
+  padding: 24px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: 0 8px 30px rgba(20, 22, 25, 0.04);
+}
+
+.rs-panel[hidden] {
+  display: none !important;
+}
+
+.rs-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 22px;
+}
+
+.rs-section-title > div {
+  min-width: 0;
+}
+
+.rs-section-title h2 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.rs-section-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   6. PLACEHOLDER — FUTURE SETTINGS MODULES
+   ========================================================== */
+
+.rs-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 260px;
+  padding: 35px 20px;
+
+  background: #fafbfc;
+  border: 1px dashed var(--border);
+  border-radius: 13px;
+
+  text-align: center;
+}
+
+.rs-placeholder-icon {
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+
+  border-radius: 15px;
+  background: #fff4cf;
+  color: #8c6900;
+
+  font-size: 29px;
+}
+
+.rs-placeholder h3 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.rs-placeholder p {
+  max-width: 440px;
+  margin: 0 0 18px;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rs-pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 11px;
+
+  background: #fff1de;
+  border-radius: 8px;
+
+  color: #a46417;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   7. PRODUCTS — REFRESH BUTTON
+   Shared design: .btn / .btn-outline
+   ========================================================== */
+
+.rs-products-refresh,
+.rs-product-more,
+.rs-products-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 17px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+
+.rs-products-refresh:hover:not(:disabled),
+.rs-product-more:hover:not(:disabled),
+.rs-products-pagination button:hover:not(:disabled) {
+  background: #f6f7f9;
+  border-color: #d3d6dc;
+}
+
+.rs-products-refresh:disabled,
+.rs-product-more:disabled,
+.rs-products-pagination button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rs-products-refresh:focus-visible,
+.rs-product-more:focus-visible,
+.rs-products-pagination button:focus-visible {
+  outline: 3px solid rgba(255, 196, 0, 0.28);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   8. PRODUCTS — STATISTICS
+   Shared design: .stat-card
+   ========================================================== */
+
+.rs-products-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.rs-products-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+
+  padding: 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: 0 8px 30px rgba(20, 22, 25, 0.04);
+}
+
+.rs-products-stat span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rs-products-stat strong {
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   9. PRODUCTS — SEARCH AND FILTERS
+   Shared design: .ui-input / .ui-select
+   ========================================================== */
+
+.rs-products-toolbar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 190px 170px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rs-products-input,
+.rs-products-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 10px 13px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.rs-products-input::placeholder {
+  color: #a2a7ae;
+}
+
+.rs-products-input:focus,
+.rs-products-select:focus {
+  border-color: #d8aa00;
+}
+
+.rs-products-input:focus-visible,
+.rs-products-select:focus-visible {
+  outline: 3px solid rgba(255, 196, 0, 0.2);
+  outline-offset: 1px;
+}
+
+.rs-products-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 13px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==========================================================
+   10. PRODUCTS — LIST
+   ========================================================== */
+
+.rs-products-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+/* ==========================================================
+   11. PRODUCTS — CARD
+   Shared design: .ui-card
+   ========================================================== */
+
+.rs-product-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: 0 8px 30px rgba(20, 22, 25, 0.04);
+
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+
+.rs-product-card:hover {
+  border-color: #dcc874;
+  box-shadow: 0 8px 30px rgba(20, 22, 25, 0.07);
+}
+
+.rs-product-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.rs-product-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.rs-product-title h3 {
+  margin: 0 0 7px;
+
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.rs-product-code {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   12. PRODUCTS — STATUS
+   Shared design: .ui-status
+   ========================================================== */
+
+.rs-product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+  padding: 7px 10px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rs-product-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.rs-product-status.is-active {
+  color: #16834b;
+  background: #e8f8ef;
+}
+
+.rs-product-status.is-inactive {
+  color: #a46417;
+  background: #fff1de;
+}
+
+/* ==========================================================
+   13. PRODUCTS — DETAILS
+   ========================================================== */
+
+.rs-product-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 15px;
+}
+
+.rs-product-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rs-product-detail > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.rs-product-detail > strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   14. PRODUCTS — CARD FOOTER
+   ========================================================== */
+
+.rs-product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.rs-product-card-footer::before {
+  content: "";
+  position: absolute;
+}
+
+.rs-product-more {
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.rs-product-card-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+/* ==========================================================
+   15. PRODUCTS — PAGINATION
+   ========================================================== */
+
+.rs-products-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 24px;
+}
+
+.rs-products-pagination > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   16. PRODUCTS — EMPTY / ERROR
+   Shared design: .ui-empty / .ui-error
+   ========================================================== */
+
+.rs-products-empty {
+  grid-column: 1 / -1;
+
+  padding: 45px 18px;
+
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 13px;
+
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rs-products-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+
+  background: #fff1ef;
+  border: 1px solid #ffd0ca;
+  border-radius: 9px;
+
+  color: #b92b2b;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rs-products-error[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================
+   17. PRODUCT DETAILS MODAL
+
+   Important:
+   RestaurantUI inserts modal outside .rs-page,
+   directly into document.body.
+
+   Therefore selectors must work globally.
+   ========================================================== */
+
+.rs-product-modal-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+
+  padding: 24px;
+
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rs-product-modal-content .rs-product-detail {
+  min-width: 0;
+}
+
+.rs-product-modal-content .rs-product-detail > span {
+  font-size: 12px;
+}
+
+.rs-product-modal-content .rs-product-detail > strong {
+  font-size: 13px;
+}
+
+.rs-product-modal-note {
+  grid-column: 1 / -1;
+
+  margin: 4px 0 0;
+  padding: 14px;
+
+  background: #fff4cf;
+  border-radius: 9px;
+
+  color: #8c6900;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   18. PROFILE
+   ========================================================== */
+
+.rs-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 18px;
+  padding: 20px;
+
+  background: #f7f8fa;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rs-profile-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+
+  border-radius: 11px;
+  background: var(--yellow);
+  color: #171819;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.rs-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rs-profile-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-profile-info strong {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.rs-details {
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+}
+
+.rs-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 17px 20px;
+}
+
+.rs-detail + .rs-detail {
+  border-top: 1px solid var(--border);
+}
+
+.rs-detail span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-detail strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   19. TABLET
+   ========================================================== */
+
+@media (max-width: 1050px) {
+  .rs-products-toolbar {
+    grid-template-columns: minmax(0, 1fr) 160px 150px;
+  }
+
+  .rs-products-list {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 850px) {
+  .rs-products-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rs-products-input {
+    grid-column: 1 / -1;
+  }
+
+  .rs-products-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-products-stats {
+    gap: 12px;
+  }
+}
+
+/* ==========================================================
+   20. MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .rs-page {
+    padding: 4px 0 28px;
+  }
+
+  .rs-heading {
+    margin-bottom: 18px;
+  }
+
+  .rs-heading h1 {
+    font-size: 22px;
+  }
+
+  .rs-context {
+    padding: 15px;
+    margin-bottom: 18px;
+  }
+
+  .rs-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .rs-tab {
+    min-width: 0;
+    min-height: 40px;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+
+  .rs-panel {
+    min-height: 300px;
+    padding: 18px;
+  }
+
+  .rs-section-title h2 {
+    font-size: 17px;
+  }
+
+  .rs-products-stats {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .rs-products-stat {
+    gap: 8px;
+    padding: 13px 10px;
+    border-radius: 10px;
+  }
+
+  .rs-products-stat span {
+    font-size: 11px;
+  }
+
+  .rs-products-stat strong {
+    font-size: 23px;
+  }
+
+  .rs-products-toolbar {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .rs-products-input {
+    grid-column: auto;
+  }
+
+  .rs-products-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-product-card {
+    padding: 16px;
+  }
+
+  .rs-product-card-header {
+    flex-wrap: wrap;
+  }
+
+  .rs-product-status {
+    font-size: 10px;
+  }
+
+  .rs-product-details {
+    gap: 15px 12px;
+  }
+
+  .rs-products-pagination {
+    gap: 10px;
+  }
+
+  .rs-products-pagination button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .rs-product-modal-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .rs-profile-card {
+    padding: 15px;
+  }
+
+  .rs-detail {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+  }
+
+  .rs-detail strong {
+    text-align: left;
+  }
+}
+
+/* ==========================================================
+   21. EXTRA SMALL SCREENS
+   ========================================================== */
+
+@media (max-width: 380px) {
+  .rs-products-stat {
+    padding: 11px 7px;
+  }
+
+  .rs-products-stat span {
+    font-size: 10px;
+  }
+
+  .rs-products-stat strong {
+    font-size: 20px;
+  }
+
+  .rs-panel {
+    padding: 14px;
+  }
+
+  .rs-product-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* ==========================================================
+   IZAKAZ v0.3.0 — COMPACT PRODUCTS LIST
+   Restaurant Settings / 8.4.2
+   ========================================================== */
+
+/* Бір қатарда бір тауар */
+.rs-page .rs-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Компактная горизонтальная карточка */
+.rs-page .rs-product-card {
+  display: grid;
+  grid-template-columns:
+    minmax(230px, 1.3fr)
+    minmax(320px, 1.6fr)
+    auto;
+  align-items: center;
+  column-gap: 20px;
+
+  min-height: 76px;
+  padding: 12px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.rs-page .rs-product-card:hover {
+  border-color: #e4c660;
+  background: #fffdf7;
+  box-shadow: none;
+}
+
+/* Название + код + статус */
+.rs-page .rs-product-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.rs-page .rs-product-title h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.rs-page .rs-product-code {
+  font-size: 11px;
+}
+
+/* Статус */
+.rs-page .rs-product-status {
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+/* Параметры товара */
+.rs-page .rs-product-details {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr 0.7fr 0.7fr;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rs-page .rs-product-detail {
+  gap: 4px;
+}
+
+.rs-page .rs-product-detail > span {
+  font-size: 10px;
+}
+
+.rs-page .rs-product-detail > strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Кнопка Подробнее */
+.rs-page .rs-product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rs-page .rs-product-card-footer::before {
+  display: none;
+}
+
+.rs-page .rs-product-more {
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Планшеты */
+@media (max-width: 1100px) {
+  .rs-page .rs-product-card {
+    grid-template-columns:
+      minmax(200px, 1fr)
+      minmax(230px, 1fr)
+      auto;
+    column-gap: 12px;
+  }
+
+  .rs-page .rs-product-card-header {
+    flex-wrap: wrap;
+  }
+
+  .rs-page .rs-product-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Телефон */
+@media (max-width: 650px) {
+  .rs-page .rs-product-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .rs-page .rs-product-card-header {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+  }
+
+  .rs-page .rs-product-details {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rs-page .rs-product-card-footer {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .rs-page .rs-product-more {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+
+
+/* IZAKAZ 8.4.3 — Bulk product actions */
+
+.rs-bulk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.rs-bulk-select-all,
+.rs-bulk-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rs-bulk-select-all {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rs-bulk-actions > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rs-page input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.rs-product-checkbox {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.rs-page .rs-product-card {
+  grid-template-columns:
+    20px
+    minmax(230px, 1.3fr)
+    minmax(320px, 1.6fr)
+    auto;
+}
+
+.rs-page .rs-product-card.is-selected {
+  border-color: #e5b400;
+  background: #fffdf2;
+}
+
+.rs-page .rs-product-card.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .rs-page .rs-product-card {
+    grid-template-columns:
+      20px
+      minmax(180px, 1fr)
+      minmax(220px, 1fr)
+      auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .rs-bulk-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rs-bulk-actions {
+    gap: 8px;
+  }
+
+  .rs-page .rs-product-card {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+  }
+
+  .rs-page .rs-product-checkbox {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .rs-page .rs-product-card-header {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+
+  .rs-page .rs-product-details {
+    grid-column: 2;
+  }
+
+  .rs-page .rs-product-card-footer {
+    grid-column: 3;
+  }
+}
+
+
+/* =====================================================
+   IZAKAZ 8.4.4.3 — Base Weekly Usage
+   ===================================================== */
+
+.rs-page .rs-usage-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rs-page .rs-usage-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.rs-page .rs-usage-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-page .rs-usage-stat strong {
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1;
+}
+
+
+
+
+
+
+
+.rs-page .rs-usage-toolbar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 190px 190px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+
+
+.rs-page .rs-usage-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rs-page .rs-usage-counter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-page #rsUsageDirty:not([data-count="0"]) {
+  font-weight: 750;
+  color: #b77900;
+}
+
+.rs-page .rs-usage-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.rs-page .rs-usage-table {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.rs-page .rs-usage-table th:first-child,
+.rs-page .rs-usage-table td:first-child {
+  width: 280px;
+  text-align: left;
+}
+
+
+
+
+
+
+
+
+
+.rs-page .rs-usage-product {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rs-page .rs-usage-product strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.rs-page .rs-usage-product span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rs-page .rs-usage-input {
+  width: 100%;
+  min-width: 65px;
+  padding: 8px 5px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  outline: none;
+}
+
+.rs-page .rs-usage-input:focus {
+  border-color: var(--yellow);
+}
+
+.rs-page .rs-usage-input.is-changed {
+  border-color: #e5b400;
+  background: rgba(234, 179, 8, 0.09);
+}
+
+.rs-page .rs-usage-input.is-invalid {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.rs-page .rs-usage-row-changed
+.rs-usage-product strong::after {
+  content: " •";
+  color: #c58b00;
+}
+
+.rs-page .rs-usage-empty {
+  padding: 36px 12px !important;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center !important;
+}
+
+.rs-page .rs-usage-error {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 9px;
+  background: rgba(220, 38, 38, 0.06);
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.rs-page .rs-usage-error[hidden] {
+  display: none;
+}
+
+.rs-page .rs-usage-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rs-page .rs-usage-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rs-page .rs-usage-pagination span,
+.rs-page .rs-usage-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .rs-page .rs-usage-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rs-page .rs-usage-toolbar input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .rs-page .rs-usage-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-page .rs-usage-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-page .rs-usage-toolbar input {
+    grid-column: auto;
+  }
+
+  .rs-page .rs-usage-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+
+}
+
+
+/* IZAKAZ 8.4.4.4 — Excel / CSV */
+
+.rs-page .rs-usage-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+
+
+
+
+
+
+.rs-page .rs-usage-import-preview {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.rs-page .rs-usage-import-preview[hidden] {
+  display: none;
+}
+
+.rs-page .rs-usage-preview-heading h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.rs-page .rs-usage-preview-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-page .rs-usage-import-issues {
+  margin-top: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.rs-page .rs-usage-import-issues p {
+  margin: 5px 0;
+}
+
+.rs-page .rs-usage-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .rs-page .rs-usage-file-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+
+}
+
+
+
+/* IZAKAZ — Smart Import Preview */
+
+.rs-page .rs-smart-import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+.rs-page .rs-smart-import-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  font-size: 12px;
+}
+
+.rs-page .rs-smart-import-heading span {
+  color: var(--muted);
+}
+
+.rs-page .rs-smart-import-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.rs-page .rs-smart-import-item:hover {
+  background: rgba(128, 128, 128, .045);
+}
+
+.rs-page .rs-smart-import-item input {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--yellow);
+}
+
+.rs-page .rs-smart-import-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rs-page .rs-smart-import-info strong {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rs-page .rs-smart-import-info span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rs-page .rs-usage-import-warning {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* Smart Import — Period modal contents */
+
+
+
+
+
+
+
+
+
+
+/* 8.4.4.4 Shared UI integration: layout-only overrides */
+.rs-page .rs-usage-toolbar .ui-input,
+.rs-page .rs-usage-toolbar .ui-select {
+  min-width: 0;
+  min-height: 40px;
+}
+.rs-page .rs-usage-table th:not(:first-child),
+.rs-page .rs-usage-table td:not(:first-child) {
+  text-align: center;
+}
+.rs-page .rs-usage-file-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+.rs-page .rs-usage-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.usage-period-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.usage-period-field label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.usage-period-error {
+  margin: 8px 0 0;
+  color: #dc2626;
+  font-size: 12px;
+}
+.usage-period-error[hidden] { display: none; }
+@media (max-width: 650px) {
+  .rs-page .rs-usage-file-actions { margin-left: 0; width: 100%; }
+  .rs-page .rs-usage-file-actions .btn { flex: 1 1 auto; }
+}
+
+/* ==========================================================
+   IZAKAZ v0.3.0
+   Realization — Persistent Product Coefficients
+   ========================================================== */
+
+.rs-page .rs-usage-table {
+    min-width: 1230px;
+}
+
+.rs-page .rs-usage-table th:first-child,
+.rs-page .rs-usage-table td:first-child {
+    width: 270px;
+}
+
+.rs-page .rs-usage-table th:nth-child(2),
+.rs-page .rs-usage-table td:nth-child(2) {
+    width: 155px;
+}
+
+.rs-page .rs-usage-coeff-cell {
+    text-align: center;
+}
+
+.rs-page .rs-usage-coeff-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.rs-page .rs-usage-coeff-input {
+    min-height: 34px;
+    height: 34px;
+    padding: 6px 8px;
+    font-size: 12px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.rs-page .rs-usage-coeff-input.is-changed {
+    border-color: #e5b400;
+    background: rgba(234, 179, 8, .09);
+}
+
+.rs-page .rs-usage-coeff-input.is-invalid {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, .06);
+}
+
+.rs-page .rs-usage-coeff-apply {
+    min-height: 30px;
+    width: 100%;
+    padding: 5px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.rs-page .rs-usage-table td {
+    vertical-align: middle;
+}
+
+.rs-page .rs-usage-input[readonly] {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+    .rs-page .rs-usage-table {
+        min-width: 1230px;
+    }
+}
+
+
+
+/* ==========================================================
+   IZAKAZ v0.3.0
+   Settings — Delivery Schedule
+   Uses Shared UI components
+   ========================================================== */
+
+.rs-page .rs-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.rs-page .rs-schedule-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rs-page .rs-schedule-header-text h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.rs-page .rs-schedule-header-text p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rs-page .rs-schedule-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rs-page .rs-schedule-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rs-page .rs-schedule-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rs-page .rs-schedule-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rs-page .rs-schedule-stat strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.rs-page .rs-schedule-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rs-page .rs-schedule-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.rs-page .rs-schedule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rs-page .rs-schedule-card-header h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rs-page .rs-schedule-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rs-page .rs-schedule-table {
+  width: 100%;
+  min-width: 380px;
+}
+
+.rs-page .rs-schedule-table th,
+.rs-page .rs-schedule-table td {
+  width: 50%;
+}
+
+.rs-page .rs-schedule-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rs-page .rs-schedule-day-short {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: #f2f3f5;
+  color: #555c66;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rs-page .rs-schedule-delivery-day
+.rs-schedule-day-short {
+  background: #fff4cc;
+  color: #8c6500;
+}
+
+.rs-page .rs-schedule-info {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .rs-page .rs-schedule-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rs-page .rs-schedule-header-actions {
+    width: 100%;
+  }
+
+  .rs-page .rs-schedule-card-header {
+    padding: 14px;
+  }
+
+  .rs-page .rs-schedule-table th,
+  .rs-page .rs-schedule-table td {
+    padding: 12px;
+  }
+}
+
+
+/* ==========================================================
+   IZAKAZ v0.3.0
+   Restaurant Settings — Profile
+   Version 8.4.6
+   Shared UI integration
+   ========================================================== */
+
+.rs-page .rs-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+
+.rs-page .rs-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.rs-page .rs-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--yellow, #ffc400);
+  color: #202124;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.rs-page .rs-profile-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.rs-page .rs-profile-identity h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.rs-page .rs-profile-identity p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rs-page .rs-profile-section {
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.rs-page .rs-profile-section-header {
+  margin-bottom: 22px;
+}
+
+.rs-page .rs-profile-section-header h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.rs-page .rs-profile-section-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rs-page .rs-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rs-page .rs-profile-readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rs-page .rs-profile-readonly-value {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f6f7f9;
+  color: #626973;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rs-page .rs-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.rs-page .rs-profile-password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rs-page .rs-profile-password-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rs-page .rs-profile-password-row .ui-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.rs-page .rs-profile-password-row .btn {
+  flex-shrink: 0;
+}
+
+.rs-page .rs-profile-hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rs-page .rs-profile-logout-actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 650px) {
+  .rs-page .rs-profile-header {
+    padding: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rs-page .rs-profile-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 21px;
+  }
+
+  .rs-page .rs-profile-section {
+    padding: 17px;
+  }
+
+  .rs-page .rs-profile-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .rs-page .rs-profile-password-row {
+    flex-wrap: wrap;
+  }
+
+  .rs-page .rs-profile-password-row .btn {
+    width: 100%;
+  }
+
+  .rs-page .rs-profile-actions .btn {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================
+   IZAKAZ Profile — Full Width Layout Fix
+   ========================================== */
+
+.rs-page .rs-profile {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.rs-page .rs-profile-header,
+.rs-page .rs-profile-section {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.rs-page .rs-profile-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rs-page .rs-profile-readonly-field,
+.rs-page .rs-profile-password-field {
+  min-width: 0;
+}
+
+.rs-page .rs-profile-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 650px) {
+  .rs-page .rs-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Inventory Settings — read-only view */
+
+.rsi-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.rsi-day {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rsi-day.active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.rsi-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rsi-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rsi-summary span,
+.rsi-mode {
+  color: var(--text-muted, #77808a);
+  font-size: 12px;
+}
+
+.rsi-search {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.rsi-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rsi-category {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.rsi-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg, #f5f6f8);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.rsi-category-count {
+  font-size: 12px;
+  color: #69717c;
+}
+
+.rsi-list {
+  padding: 0 14px;
+}
+
+.rsi-product {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rsi-product:last-child {
+  border-bottom: 0;
+}
+
+.rsi-product > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rsi-product strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rsi-product small {
+  color: #79818b;
+  font-size: 11px;
+}
+
+.rsi-empty {
+  padding: 30px 14px;
+  text-align: center;
+  color: #79818b;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+}
+
+@media (max-width: 600px) {
+  .rsi-days {
+    gap: 3px;
+  }
+
+  .rsi-day {
+    min-height: 39px;
+    font-size: 11px;
+  }
+
+  .rsi-category-header {
+    padding: 12px;
+  }
+
+  .rsi-product {
+    padding: 10px 0;
+  }
+}
+
+
+
+
+/* ==========================================
+   IZAKAZ v0.3.0 — INVENTORY ADD MODAL
+   Uses shared RestaurantUI modal
+   ========================================== */
+
+.rsi-add-form {
+  min-height: 0;
+}
+
+/* Main scrollable modal body */
+
+.rsi-add-form > .ui-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Search + category */
+
+.rsi-add-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 10px;
+  align-items: center;
+}
+
+.rsi-add-toolbar .ui-input,
+.rsi-add-toolbar .ui-select {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Bulk selection buttons */
+
+.rsi-add-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rsi-add-count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Product list */
+
+.rsi-add-product-list {
+  flex: 1 1 auto;
+  min-height: 140px;
+  max-height: 310px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+
+/* Category accordion */
+
+.rsi-add-category {
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+
+.rsi-add-category:last-child {
+  border-bottom: none;
+}
+
+.rsi-add-category > summary {
+  display: list-item;
+  padding: 13px 15px;
+  background: #f5f6f8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Each product MUST occupy its own row */
+
+.rsi-add-product {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 11px 15px;
+  margin: 0;
+  border-top: 1px solid #edf0f2;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.rsi-add-product:hover {
+  background: #fafbfc;
+}
+
+.rsi-add-product > input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #e8b500;
+}
+
+.rsi-add-product-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rsi-add-product-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.rsi-add-product-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted, #81858d);
+  line-height: 1.4;
+}
+
+/* Weekday selector */
+
+.rsi-add-day-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rsi-add-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rsi-add-day {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.rsi-add-day:has(input:checked) {
+  background: #fff8d8;
+  border-color: #e8b500;
+}
+
+.rsi-add-day input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: #e8b500;
+}
+
+/* Shared footer */
+
+.rsi-add-form > .ui-modal-footer {
+  flex-shrink: 0;
+  background: #fff;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .rsi-add-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rsi-add-product-list {
+    min-height: 120px;
+    max-height: 260px;
+  }
+
+  .rsi-add-product {
+    padding: 10px 12px;
+  }
+
+  .rsi-add-days {
+    gap: 4px;
+  }
+
+  .rsi-add-day {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 48px;
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+
+  .rsi-add-form > .ui-modal-footer .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+
+/* ==========================================
+   INVENTORY — SELECT AND REMOVE PRODUCTS
+   ========================================== */
+
+.rsi-selectable {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.rsi-selectable:hover {
+  background: #fafbfc;
+}
+
+.rsi-selectable > input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #e8b500;
+}
+
+.rsi-product-information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rsi-product-information strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rsi-product-information small {
+  font-size: 11px;
+  color: var(--muted, #81858d);
+}
+
+.rsi-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .rsi-header-actions {
+    width: 100%;
+  }
+
+  .rsi-header-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .rsi-selectable {
+    gap: 10px;
+  }
+}
+
+
+/* ==========================================
+   INVENTORY SETTINGS — COPY WEEKLY SCHEDULE
+   ========================================== */
+
+.rsi-copy-form {
+  min-height: 0;
+}
+
+.rsi-copy-form > .ui-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rsi-copy-form > .ui-modal-footer {
+  flex-shrink: 0;
+}
+
+.rsi-copy-source {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  background: #f7f8fa;
+}
+
+.rsi-copy-source > span {
+  color: var(--muted, #81858d);
+  font-size: 12px;
+}
+
+.rsi-copy-source > strong {
+  color: var(--text, #202124);
+  font-size: 16px;
+}
+
+.rsi-copy-source > small {
+  color: var(--muted, #81858d);
+  font-size: 12px;
+}
+
+.rsi-copy-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rsi-copy-select-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rsi-copy-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rsi-copy-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.rsi-copy-mode:has(input:checked) {
+  background: #fff9e5;
+  border-color: #e8b500;
+}
+
+.rsi-copy-mode > input {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #e8b500;
+}
+
+.rsi-copy-mode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rsi-copy-mode-info strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rsi-copy-mode-info small {
+  color: var(--muted, #81858d);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rsi-copy-warning {
+  padding: 12px 14px;
+  background: #fff3de;
+  color: #92530f;
+  border: 1px solid #f0d29b;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rsi-copy-warning[hidden] {
+  display: none;
+}
+
+.rsi-copy-info {
+  color: var(--muted, #81858d);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .rsi-copy-form > .ui-modal-footer .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rsi-copy-source {
+    padding: 12px;
+  }
+
+  .rsi-copy-mode {
+    padding: 11px;
+  }
+}

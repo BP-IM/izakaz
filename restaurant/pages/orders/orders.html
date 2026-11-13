@@ -1,0 +1,118 @@
+
+<section class="ro-page">
+  <header class="ro-heading">
+    <div>
+      <h2>Заказы</h2>
+      <p id="roRestaurant">Ресторан</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      id="roRefresh"
+    >
+      Обновить
+    </button>
+  </header>
+
+  <div id="roError" class="ui-error" hidden></div>
+
+  <!-- Главная страница заказов -->
+  <div id="roHome" class="ro-home">
+    <p class="ro-intro">
+      Выберите поставщика. Создать заказ можно
+      только в день заказа по графику вашего ресторана.
+    </p>
+
+    <div
+      id="roSupplierCards"
+      class="ro-supplier-grid"
+    ></div>
+  </div>
+
+  <!-- Подсчёт остатков -->
+  <div id="roCount" hidden>
+    <div class="ro-count-header">
+      <button
+        type="button"
+        class="btn btn-outline"
+        id="roBack"
+      >
+        ← Заказы
+      </button>
+
+      <div>
+        <h3 id="roCountTitle">Остатки</h3>
+        <p id="roCountSubtitle"></p>
+      </div>
+    </div>
+
+    <!-- Только если сегодня есть поставка -->
+    <div
+      id="roTodayDelivery"
+      class="ro-delivery-box"
+      hidden
+    >
+      <strong>Сегодня запланирована поставка</strong>
+
+      <p>Поставка учтена в утреннем остатке?</p>
+
+      <div class="ro-delivery-choice">
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-ro-included="yes"
+        >
+          Да, учтена
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-ro-included="no"
+        >
+          Нет, не учтена
+        </button>
+      </div>
+
+      <small>
+        Если поставка не учтена, при расчёте
+        будет использована отдельная ожидаемая поставка.
+      </small>
+    </div>
+
+    <div class="ro-count-toolbar">
+      <strong id="roCountProgress">
+        Заполнено: 0/0
+      </strong>
+      <span id="roCountDate"></span>
+    </div>
+
+    <!-- Категории только для ABL -->
+    <nav
+      id="roCategories"
+      class="ro-categories"
+      aria-label="Категории ABL"
+      hidden
+    ></nav>
+
+    <!-- Список товаров -->
+    <div id="roTable" class="ro-products"></div>
+
+    <div class="ro-bottom">
+      <p id="roDraftNote">
+        Этап 1: данные пока не сохраняются
+        в Supabase.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="roNext"
+        disabled
+      >
+        Далее → Расчёт заказа
+      </button>
+    </div>
+  </div>
+</section>

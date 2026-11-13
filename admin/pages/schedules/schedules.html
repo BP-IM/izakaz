@@ -1,0 +1,94 @@
+
+<section class="delivery-schedules-page">
+  <div class="content-heading">
+    <div>
+      <h1>График поставок</h1>
+      <p>
+        Настройка дней поставки и заказа для ресторанов
+      </p>
+    </div>
+  </div>
+
+  <div class="panel ds-panel">
+    <div class="ds-filters">
+      <label class="ui-field">
+        <span>Ресторан</span>
+        <select
+          id="dsRestaurant"
+          class="ui-select"
+        >
+          <option value="">Загрузка...</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Тип поставки</span>
+        <select
+          id="dsSupplier"
+          class="ui-select"
+        >
+          <option value="abl">ABL</option>
+          <option value="cola">Cola</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div
+    id="dsError"
+    class="ui-error"
+    hidden
+  ></div>
+
+  <div class="panel ds-panel">
+    <div class="ds-section-heading">
+      <div>
+        <h2>Расписание поставок</h2>
+        <p id="dsDescription">
+          Выберите ресторан
+        </p>
+      </div>
+
+      <div class="ds-heading-actions">
+        <button
+          id="dsRefresh"
+          type="button"
+          class="ui-btn"
+        >
+          Обновить
+        </button>
+
+        <button
+          id="dsAdd"
+          type="button"
+          class="ui-btn"
+          disabled
+        >
+          + Добавить
+        </button>
+      </div>
+    </div>
+
+    <div class="ui-table-wrap">
+      <table class="ui-table ds-table">
+        <thead>
+          <tr>
+            <th>День поставки</th>
+            <th>День заказа</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+
+        <tbody id="dsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div
+      id="dsEmpty"
+      class="ui-empty"
+      hidden
+    >
+      График пока не настроен.
+    </div>
+  </div>
+</section>

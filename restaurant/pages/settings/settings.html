@@ -1,0 +1,487 @@
+
+<section class="rs-page">
+  <div class="rs-heading">
+    <div>
+      <h1>Настройки ресторана</h1>
+      <p>
+        Управление ассортиментом, реализацией
+        и параметрами ресторана
+      </p>
+    </div>
+  </div>
+
+  <div class="rs-context">
+    <span class="rs-context-icon">⌂</span>
+    <div>
+      <span class="rs-context-label">
+        Текущий ресторан
+      </span>
+      <strong id="rsRestaurantName">—</strong>
+    </div>
+  </div>
+
+  <nav class="rs-tabs" aria-label="Разделы настроек">
+    <button type="button" class="rs-tab active"
+            data-rs-tab="products">
+      Товары
+    </button>
+
+    <button type="button" class="rs-tab"
+            data-rs-tab="usage">
+      Реализация
+    </button>
+
+    <button type="button" class="rs-tab"
+            data-rs-tab="schedule">
+      График поставок
+    </button>
+
+
+    <button type="button" class="rs-tab"
+            data-rs-tab="inventory">
+      Списки инвентаризации
+    </button>
+
+
+    <button type="button" class="rs-tab"
+            data-rs-tab="profile">
+      Профиль
+    </button>
+  </nav>
+
+  <div class="rs-panels">
+
+    
+    <section class="rs-panel active"
+            data-rs-panel="products">
+
+        <div class="rs-section-title">
+            <div>
+            <h2>Товары ресторана</h2>
+            <p>
+                Ассортимент, категории и параметры товаров
+            </p>
+            </div>
+
+            <button type="button"
+                    class="rs-products-refresh"
+                    id="rsProductsRefresh">
+            Обновить
+            </button>
+        </div>
+
+        <div class="rs-products-stats">
+            <div class="rs-products-stat">
+            <span>Всего товаров</span>
+            <strong id="rsProductsTotal">—</strong>
+            </div>
+
+            <div class="rs-products-stat">
+            <span>Активные</span>
+            <strong id="rsProductsActive">—</strong>
+            </div>
+
+            <div class="rs-products-stat">
+            <span>Неактивные</span>
+            <strong id="rsProductsInactive">—</strong>
+            </div>
+        </div>
+
+        <div class="rs-products-toolbar">
+            <input
+            type="search"
+            id="rsProductsSearch"
+            class="rs-products-input"
+            placeholder="Поиск по названию или коду iiko"
+            autocomplete="off"
+            aria-label="Поиск товаров"
+            >
+
+            <select id="rsProductsCategory"
+                    class="rs-products-select"
+                    aria-label="Категория">
+            <option value="all">Все категории</option>
+            </select>
+
+            <select id="rsProductsStatus"
+                    class="rs-products-select"
+                    aria-label="Статус">
+            <option value="all">Все статусы</option>
+            <option value="active">Активные</option>
+            <option value="inactive">Неактивные</option>
+            </select>
+        </div>
+
+
+        <div class="rs-bulk-toolbar" id="rsBulkToolbar">
+        <label class="rs-bulk-select-all">
+            <input type="checkbox" id="rsSelectAll">
+            <span>Выбрать все на странице</span>
+        </label>
+
+        <div class="rs-bulk-actions">
+            <span id="rsSelectedCount">Выбрано: 0</span>
+
+            <button type="button"
+                    id="rsClearSelection"
+                    class="btn btn-outline btn-sm"
+                    disabled>
+            Снять выделение
+            </button>
+
+            <button type="button"
+                    id="rsBulkActivate"
+                    class="btn btn-outline btn-sm"
+                    disabled>
+            Активировать
+            </button>
+
+            <button type="button"
+                    id="rsBulkDeactivate"
+                    class="btn btn-outline btn-sm"
+                    disabled>
+            Деактивировать
+            </button>
+        </div>
+        </div>
+
+
+        <div class="rs-products-result">
+            <span id="rsProductsCount">Загрузка...</span>
+        </div>
+
+        <div id="rsProductsError"
+            class="rs-products-error"
+            hidden></div>
+
+        <div id="rsProductsList"
+            class="rs-products-list"
+            aria-live="polite">
+            <div class="rs-products-empty">
+            Загрузка товаров...
+            </div>
+        </div>
+
+        <div class="rs-products-pagination">
+            <button type="button"
+                    id="rsProductsPrev"
+                    disabled>
+            Назад
+            </button>
+
+            <span id="rsProductsPage">—</span>
+
+            <button type="button"
+                    id="rsProductsNext"
+                    disabled>
+            Далее
+            </button>
+        </div>
+    </section>
+          
+        <section class="rs-panel" data-rs-panel="usage">
+
+        <div class="rs-section-title">
+            <div>
+            <h2>Базовая реализация</h2>
+            <p>
+                Недельные нормативы расхода товаров
+                с понедельника по воскресенье
+            </p>
+            </div>
+
+            <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            id="rsUsageRefresh">
+            Обновить
+            </button>
+        </div>
+
+        <div class="rs-usage-stats">
+            <div class="rs-usage-stat">
+            <span>Всего товаров</span>
+            <strong id="rsUsageTotal">—</strong>
+            </div>
+
+            <div class="rs-usage-stat">
+            <span>Заполнено полностью</span>
+            <strong id="rsUsageFilled">—</strong>
+            </div>
+
+            <div class="rs-usage-stat">
+            <span>Требуют заполнения</span>
+            <strong id="rsUsageMissing">—</strong>
+            </div>
+        </div>
+
+        <div class="rs-usage-toolbar">
+            <input class="ui-input"
+            type="search"
+            id="rsUsageSearch"
+            placeholder="Поиск по названию или коду iiko"
+            autocomplete="off">
+
+            <select class="ui-select" id="rsUsageCategory">
+            <option value="all">Все категории</option>
+            </select>
+
+            <select class="ui-select" id="rsUsageStatus">
+            <option value="all">Все нормативы</option>
+            <option value="filled">Заполнены</option>
+            <option value="missing">Не заполнены</option>
+            </select>
+        </div>
+
+        <div class="rs-usage-actions">
+            <div class="rs-usage-counter">
+            <span id="rsUsageCount">Загрузка...</span>
+            <span id="rsUsageDirty">Изменений: 0</span>
+            </div>
+
+            <div class="rs-usage-file-actions">
+            <button type="button" id="rsUsageImport"
+                    class="btn btn-outline btn-sm">
+                Импорт Excel / CSV
+            </button>
+
+            <button type="button" id="rsUsageExportXlsx"
+                    class="btn btn-outline btn-sm">
+                Экспорт Excel
+            </button>
+
+            <button type="button" id="rsUsageExportCsv"
+                    class="btn btn-outline btn-sm">
+                Экспорт CSV
+            </button>
+
+            <input type="file"
+                    id="rsUsageFile"
+                    accept=".xlsx,.xls,.csv"
+                    hidden>
+            </div>
+
+            <button
+            type="button"
+            id="rsUsageSave"
+            class="btn btn-primary btn-sm"
+            disabled>
+            Сохранить изменения
+            </button>
+        </div>
+
+        <div
+            class="rs-usage-error"
+            id="rsUsageError"
+            hidden>
+        </div>
+
+
+        <div id="rsUsageImportPreview"
+            class="rs-usage-import-preview"
+            hidden>
+        <div class="rs-usage-preview-heading">
+            <div>
+            <h3>Предварительная проверка импорта</h3>
+            <p id="rsUsageImportSummary"></p>
+            </div>
+        </div>
+
+        <div id="rsUsageImportIssues"
+            class="rs-usage-import-issues"></div>
+
+        <div class="rs-usage-preview-actions">
+            <button type="button"
+                    id="rsUsageImportCancel"
+                    class="btn btn-secondary btn-sm">
+            Отмена
+            </button>
+
+            <button type="button"
+                    id="rsUsageImportApply"
+                    class="btn btn-primary btn-sm">
+            Применить к таблице
+            </button>
+        </div>
+        </div>
+
+
+        
+<!-- ================================================
+     Realization Table — Base × Coefficient
+     ================================================ -->
+
+      <div class="rs-usage-table-wrap">
+          <table class="ui-table rs-usage-table">
+              <thead>
+                  <tr>
+                      <th>Товар</th>
+                      <th>Коэф.</th>
+                      <th>Пн</th>
+                      <th>Вт</th>
+                      <th>Ср</th>
+                      <th>Чт</th>
+                      <th>Пт</th>
+                      <th>Сб</th>
+                      <th>Вс</th>
+                  </tr>
+              </thead>
+
+              <tbody id="rsUsageBody">
+                  <tr>
+                      <td colspan="9">
+                          Загрузка нормативов...
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+        </div>
+
+
+        <div class="rs-usage-bottom">
+            <div class="rs-usage-pagination">
+            <button class="btn btn-outline btn-sm" type="button" id="rsUsagePrev" disabled>
+                Назад
+            </button>
+
+            <span id="rsUsagePage">—</span>
+
+            <button class="btn btn-outline btn-sm" type="button" id="rsUsageNext" disabled>
+                Далее
+            </button>
+            </div>
+
+            <span class="rs-usage-hint">
+            Пустое поле — норматив не указан.
+            0 — нулевая реализация.
+            </span>
+        </div>
+
+        </section>
+
+
+    <section class="rs-panel"
+             data-rs-panel="schedule" hidden>
+      <div class="rs-section-title">
+        <div>
+          <h2>График поставок</h2>
+          <p>
+            Расписание поставщиков
+          </p>
+        </div>
+      </div>
+
+      <div class="rs-placeholder">
+        <div class="rs-placeholder-icon">▦</div>
+        <h3>Расписание поставок</h3>
+        <p>
+          Здесь будет отображаться график
+          поставок Cola и ABL, настроенный
+          администратором.
+        </p>
+        <span class="rs-pending">
+          Этап — 8.4.5
+        </span>
+      </div>
+    </section>
+
+
+<section
+  class="rs-panel"
+  data-rs-panel="inventory"
+  hidden
+>
+  <div class="rs-section-title">
+    <div>
+      <h2>Списки инвентаризации</h2>
+      <p>Настройка товаров по дням недели</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline btn-sm"
+      id="rsInventoryRefresh"
+    >
+      Обновить
+    </button>
+  </div>
+
+  <div class="rsi-days" id="rsiDays">
+    <button class="rsi-day active" data-day="1" type="button">Пн</button>
+    <button class="rsi-day" data-day="2" type="button">Вт</button>
+    <button class="rsi-day" data-day="3" type="button">Ср</button>
+    <button class="rsi-day" data-day="4" type="button">Чт</button>
+    <button class="rsi-day" data-day="5" type="button">Пт</button>
+    <button class="rsi-day" data-day="6" type="button">Сб</button>
+    <button class="rsi-day" data-day="7" type="button">Вс</button>
+  </div>
+
+  <div class="rsi-summary">
+    <div>
+      <strong id="rsiDayTitle">Понедельник</strong>
+      <span id="rsiTotal">Загрузка...</span>
+    </div>
+    <span class="rsi-mode">Просмотр</span>
+  </div>
+
+  <input
+    type="search"
+    class="ui-input rsi-search"
+    id="rsiSearch"
+    placeholder="Поиск товара или кода iiko"
+    autocomplete="off"
+  >
+
+  <div
+    id="rsiError"
+    class="rs-products-error"
+    hidden
+  ></div>
+
+  <div
+    id="rsiCategories"
+    class="rsi-categories"
+    aria-live="polite"
+  >
+    Загрузка списка...
+  </div>
+</section>
+
+
+
+    <section class="rs-panel"
+             data-rs-panel="profile" hidden>
+      <div class="rs-section-title">
+        <div>
+          <h2>Профиль</h2>
+          <p>
+            Данные вашей учётной записи
+          </p>
+        </div>
+      </div>
+
+      <div class="rs-profile-card">
+        <div class="rs-profile-avatar"
+             id="rsAvatar">R</div>
+
+        <div class="rs-profile-info">
+          <span>Сотрудник</span>
+          <strong id="rsFullName">—</strong>
+        </div>
+      </div>
+
+      <div class="rs-details">
+        <div class="rs-detail">
+          <span>Роль</span>
+          <strong>Сотрудник ресторана</strong>
+        </div>
+
+        <div class="rs-detail">
+          <span>Ресторан</span>
+          <strong id="rsProfileRestaurant">—</strong>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>

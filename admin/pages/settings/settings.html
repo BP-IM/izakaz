@@ -1,0 +1,249 @@
+
+<section class="settings-page">
+
+  <div class="content-heading">
+    <div>
+      <h1>Настройки</h1>
+      <p>Управление аккаунтом и информация о системе IZAKAZ</p>
+    </div>
+  </div>
+
+  <div id="settingsError" class="ui-error" hidden></div>
+
+  <div class="panel settings-panel">
+
+    <div class="settings-account">
+      <div class="settings-avatar" aria-hidden="true">
+        <span id="settingsInitials">AD</span>
+      </div>
+
+      <div class="settings-account-info">
+        <h2 id="settingsAccountName">Загрузка...</h2>
+        <p id="settingsAccountEmail">—</p>
+        <span class="settings-role">Администратор системы</span>
+      </div>
+    </div>
+
+    <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
+      <button
+        id="settingsTabProfile"
+        class="settings-tab is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="settingsProfilePanel"
+      >
+        Мой профиль
+      </button>
+
+      <button
+        id="settingsTabSecurity"
+        class="settings-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="settingsSecurityPanel"
+      >
+        Безопасность
+      </button>
+
+      <button
+        id="settingsTabAbout"
+        class="settings-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="settingsAboutPanel"
+      >
+        О системе
+      </button>
+    </div>
+
+    <!-- PROFILE -->
+    <div
+      id="settingsProfilePanel"
+      class="settings-content"
+      role="tabpanel"
+      aria-labelledby="settingsTabProfile"
+    >
+      <div class="settings-section-heading">
+        <h3>Мой профиль</h3>
+        <p>Основная информация об аккаунте администратора</p>
+      </div>
+
+      <form id="settingsProfileForm" class="settings-form">
+
+        <label class="ui-field">
+          <span>ФИО администратора</span>
+          <input
+            id="settingsFullName"
+            class="ui-input"
+            type="text"
+            maxlength="150"
+            placeholder="Введите ФИО"
+            autocomplete="name"
+            required
+          >
+        </label>
+
+        <label class="ui-field">
+          <span>Email</span>
+          <input
+            id="settingsEmail"
+            class="ui-input"
+            type="email"
+            readonly
+          >
+        </label>
+
+        <label class="ui-field">
+          <span>Роль</span>
+          <input
+            class="ui-input"
+            type="text"
+            value="Администратор системы"
+            readonly
+          >
+        </label>
+
+        <div
+          id="settingsProfileMessage"
+          class="settings-message"
+          role="status"
+          hidden
+        ></div>
+
+        <div class="settings-form-actions">
+          <button
+            id="settingsSaveProfile"
+            class="btn btn-primary"
+            type="submit"
+            disabled
+          >
+            Сохранить изменения
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- SECURITY -->
+    <div
+      id="settingsSecurityPanel"
+      class="settings-content"
+      role="tabpanel"
+      aria-labelledby="settingsTabSecurity"
+      hidden
+    >
+      <div class="settings-section-heading">
+        <h3>Безопасность</h3>
+        <p>Изменение пароля текущего аккаунта</p>
+      </div>
+
+      <form id="settingsPasswordForm" class="settings-form">
+
+        <label class="ui-field">
+          <span>Новый пароль</span>
+          <input
+            id="settingsNewPassword"
+            class="ui-input"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            placeholder="Минимум 10 символов"
+            required
+          >
+        </label>
+
+        <label class="ui-field">
+          <span>Подтверждение пароля</span>
+          <input
+            id="settingsConfirmPassword"
+            class="ui-input"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            placeholder="Повторите новый пароль"
+            required
+          >
+        </label>
+
+        <p class="settings-hint">
+          Используйте уникальный пароль длиной не менее 10 символов.
+          Не используйте пароль от других сервисов.
+        </p>
+
+        <div
+          id="settingsPasswordMessage"
+          class="settings-message"
+          role="status"
+          hidden
+        ></div>
+
+        <div class="settings-form-actions">
+          <button
+            id="settingsSavePassword"
+            class="btn btn-primary"
+            type="submit"
+          >
+            Изменить пароль
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- ABOUT -->
+    <div
+      id="settingsAboutPanel"
+      class="settings-content"
+      role="tabpanel"
+      aria-labelledby="settingsTabAbout"
+      hidden
+    >
+      <div class="settings-section-heading">
+        <h3>О системе</h3>
+        <p>Информация о текущей версии IZAKAZ</p>
+      </div>
+
+      <div class="settings-about-list">
+        <div class="settings-about-row">
+          <span>Название</span>
+          <strong>IZAKAZ</strong>
+        </div>
+
+        <div class="settings-about-row">
+          <span>Версия</span>
+          <strong id="settingsVersion">v0.3.0</strong>
+        </div>
+
+        <div class="settings-about-row">
+          <span>Панель</span>
+          <strong>Admin Panel</strong>
+        </div>
+
+        <div class="settings-about-row">
+          <span>База данных</span>
+          <strong>Supabase / PostgreSQL</strong>
+        </div>
+
+        <div class="settings-about-row">
+          <span>Авторизация</span>
+          <strong>Supabase Auth</strong>
+        </div>
+
+        <div class="settings-about-row">
+          <span>Часовой пояс</span>
+          <strong>Asia/Almaty (UTC+5)</strong>
+        </div>
+      </div>
+
+      <p class="settings-hint">
+        Системные параметры, товары, рестораны и графики поставок
+        управляются в соответствующих разделах Admin Panel.
+      </p>
+    </div>
+
+  </div>
+
+</section>

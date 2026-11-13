@@ -1,0 +1,274 @@
+
+/* ============================================
+   IZAKAZ v0.3.0 — SETTINGS
+   ============================================ */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.settings-page [hidden] {
+  display: none !important;
+}
+
+.settings-page .settings-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Account header */
+
+.settings-account {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px;
+  border-bottom: 1px solid #e7e9ed;
+}
+
+.settings-avatar {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0bc;
+  color: #755500;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.settings-account-info {
+  min-width: 0;
+}
+
+.settings-account-info h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.settings-account-info p {
+  margin: 0 0 9px;
+  color: #757d89;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.settings-role {
+  display: inline-flex;
+  padding: 5px 10px;
+  background: #f2f3f5;
+  color: #454b56;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Navigation tabs */
+
+.settings-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 14px 24px 0;
+  border-bottom: 1px solid #e7e9ed;
+  overflow-x: auto;
+}
+
+.settings-tab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 17px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #717987;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.settings-tab:hover {
+  color: #252930;
+  background: #f7f8fa;
+}
+
+.settings-tab.is-active {
+  color: #1b1e24;
+  border-bottom-color: #eab308;
+  background: #fff9e8;
+}
+
+/* Content */
+
+.settings-content {
+  padding: 28px;
+}
+
+.settings-section-heading {
+  margin-bottom: 25px;
+}
+
+.settings-section-heading h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.settings-section-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #77808d;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 570px;
+}
+
+.settings-form .ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.settings-form .ui-input {
+  width: 100%;
+}
+
+.settings-form .ui-input[readonly] {
+  background: #f5f6f8;
+  color: #737b87;
+  cursor: default;
+}
+
+.settings-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #78818d;
+}
+
+.settings-form-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 6px;
+}
+
+/* Buttons are styled by shared components.css (.btn, .btn-primary). */
+
+.settings-tab:focus-visible {
+  outline: 3px solid rgba(255,196,0,.28);
+  outline-offset: 2px;
+}
+
+/* Feedback */
+
+.settings-message {
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.settings-message.is-success {
+  border: 1px solid #b6dfc8;
+  background: #edf9f1;
+  color: #20643e;
+}
+
+.settings-message.is-error {
+  border: 1px solid #f0c3c3;
+  background: #fff1f1;
+  color: #a92b2b;
+}
+
+/* System info */
+
+.settings-about-list {
+  max-width: 680px;
+  border: 1px solid #e8eaee;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.settings-about-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e8eaee;
+  font-size: 13px;
+}
+
+.settings-about-row:last-child {
+  border-bottom: none;
+}
+
+.settings-about-row span {
+  color: #727b89;
+}
+
+.settings-about-row strong {
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .settings-account {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .settings-avatar {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+    font-size: 17px;
+  }
+
+  .settings-account-info h2 {
+    font-size: 16px;
+  }
+
+  .settings-tabs {
+    padding: 10px 12px 0;
+  }
+
+  .settings-tab {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  .settings-content {
+    padding: 18px;
+  }
+
+  .settings-form-actions .btn {
+    width: 100%;
+  }
+
+  .settings-about-row {
+    padding: 13px;
+    font-size: 12px;
+  }
+}

@@ -1,130 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="description"
-    content="Система еженедельного заказа и инвентаризации"
-  >
-
-  <title>izakaz — Вход</title>
-
-  <link
-    rel="icon"
-    type="image/png"
-    href="assets/images/izakaz-icon.png"
-  >
-
-  <link
-    rel="apple-touch-icon"
-    href="assets/images/izakaz-icon.png"
-  >
-  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#17181a">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="description"
+        content="IZAKAZ — система заказа и инвентаризации">
 
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
+  <title>IZAKAZ — Вход</title>
+
+  <link rel="icon"
+        href="assets/images/izakaz-icon.png"
+        type="image/png">
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+    rel="stylesheet">
 
-  <link rel="stylesheet" href="css/auth.css">
-
-  <!-- Стили нового логотипа -->
-  <style>
-    /* =========================================
-      AUTH LOGO
-    ========================================= */
-
-    .logo,
-    .mobile-logo {
-      line-height: 0;
-    }
-
-    /* Desktop — левая часть */
-    .logo img {
-      display: block;
-
-      width: 210px;
-      max-width: 100%;
-      height: auto;
-
-      object-fit: contain;
-    }
-
-
-    /* Mobile logo container */
-    .mobile-logo {
-      width: 100%;
-
-      align-items: center;
-      justify-content: center;
-
-      text-align: center;
-    }
-
-    /* Mobile logo */
-    .mobile-logo img {
-      display: block;
-
-      width: 170px;
-      max-width: 100%;
-      height: auto;
-
-      margin-left: auto;
-      margin-right: auto;
-
-      object-fit: contain;
-    }
-
-
-    /* =========================================
-      MOBILE
-    ========================================= */
-
-    @media (max-width: 768px) {
-
-      .mobile-logo {
-        width: 100%;
-
-        justify-content: center;
-
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .mobile-logo img {
-        width: 170px;
-
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-    }
-  </style>
-
+  <link rel="stylesheet" href="auth/auth.css">
 </head>
 
 <body>
 
   <main class="auth-page">
 
-    <!-- =====================================================
-         ЛЕВАЯ ЧАСТЬ
-    ====================================================== -->
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
 
     <section class="brand-panel">
 
@@ -133,22 +45,21 @@
         <div class="logo">
           <img
             src="assets/images/izakaz-logo.png"
-            alt="izakaz"
-          >
+            alt="IZAKAZ">
         </div>
 
         <p class="eyebrow">
-          Управление запасами
+          УПРАВЛЕНИЕ ЗАПАСАМИ
         </p>
 
         <h1>
-          Заказ и инвентаризация без лишних таблиц
+          Модульная система заказа и инвентаризации для ресторанов
         </h1>
 
         <p class="brand-description">
-          Еженедельный учет остатков,
-          автоматический расчет заказа
-          и единая история для ресторана.
+          IZAKAZ — это современная система, которая помогает ресторанам 
+          эффективно управлять запасами, автоматизировать процесс заказа и обеспечивать 
+          с экономией времени.
         </p>
 
         <div class="feature-list">
@@ -165,392 +76,110 @@
 
           <div class="feature-item">
             <span class="feature-icon">✓</span>
-            <span>Данные каждого ресторана защищены</span>
+            <span>С экономией времени</span>
           </div>
 
         </div>
 
       </div>
 
-      <div
-        class="brand-version" data-app-version>
+      <div class="brand-version">
+        IZAKAZ · v0.3.0
       </div>
 
     </section>
 
-
-    <!-- =====================================================
-         ПРАВАЯ ЧАСТЬ
-    ====================================================== -->
+    <!-- ПРАВАЯ ПАНЕЛЬ -->
 
     <section class="form-panel">
 
       <div class="auth-card">
 
-        <!-- Логотип на мобильной версии -->
-
         <div class="mobile-logo">
           <img
             src="assets/images/izakaz-logo.png"
-            alt="izakaz"
-          >
+            alt="IZAKAZ">
         </div>
 
-
-        <!-- =====================================================
-             ВКЛАДКИ
-        ====================================================== -->
-
-        <div
-          class="tabs"
-          role="tablist"
-          aria-label="Авторизация"
-        >
-
-          <button
-            class="tab active"
-            id="login-tab"
-            type="button"
-            role="tab"
-            aria-selected="true"
-          >
+        <div class="tabs">
+          <div class="tab active">
             Вход
-          </button>
-
-          <button
-            class="tab"
-            id="register-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-          >
-            Регистрация
-          </button>
-
+          </div>
         </div>
 
-
-        <!-- =====================================================
-             СООБЩЕНИЯ
-        ====================================================== -->
-
-        <div
-          id="message"
-          class="message"
-          role="alert"
-          aria-live="polite"
-        ></div>
-
-
-        <!-- =====================================================
-             ФОРМА ВХОДА
-        ====================================================== -->
-
-        <form
-          id="login-form"
-          class="auth-form active"
-          novalidate
-        >
+        <form id="loginForm" novalidate>
 
           <div class="form-heading">
-
-            <h2>
-              Добро пожаловать
-            </h2>
-
+            <h2>Добро пожаловать</h2>
             <p>
-              Войдите в аккаунт своего ресторана
+              Войдите в свою учетную запись
             </p>
-
           </div>
 
+          <!-- EMAIL -->
 
-          <!-- Email -->
-
-          <label class="field">
-
-            <span>
-              Электронная почта
-            </span>
+          <label class="field" for="email">
+            <span>Электронная почта</span>
 
             <input
-              id="login-email"
+              id="email"
+              name="email"
               type="email"
-              autocomplete="email"
               placeholder="name@example.com"
-              required
-            >
-
+              autocomplete="username"
+              required>
           </label>
 
+          <!-- PASSWORD -->
 
-          <!-- Пароль -->
-
-          <label class="field">
-
-            <span>
-              Пароль
-            </span>
+          <label class="field" for="password">
+            <span>Пароль</span>
 
             <div class="password-wrap">
 
               <input
-                id="login-password"
+                id="password"
+                name="password"
                 type="password"
-                autocomplete="current-password"
                 placeholder="Введите пароль"
-                minlength="6"
-                required
-              >
+                autocomplete="current-password"
+                required>
 
               <button
+                id="togglePassword"
                 class="password-toggle"
                 type="button"
-                data-target="login-password"
                 aria-label="Показать пароль"
-              >
+                aria-pressed="false">
                 Показать
               </button>
 
             </div>
-
           </label>
 
+          <!-- ERROR MESSAGE -->
 
-          <!-- Кнопка входа -->
+          <div
+            id="loginMessage"
+            class="login-message"
+            role="alert"
+            aria-live="polite"
+            hidden>
+          </div>
+
+          <!-- LOGIN BUTTON -->
 
           <button
+            id="loginButton"
             class="primary-button"
-            type="submit"
-          >
-
-            <span class="button-text">
-              Войти
-            </span>
-
-            <span
-              class="spinner"
-              aria-hidden="true"
-            ></span>
-
+            type="submit">
+            Войти
           </button>
 
         </form>
-
-
-        <!-- =====================================================
-             ФОРМА РЕГИСТРАЦИИ
-        ====================================================== -->
-
-        <form
-          id="register-form"
-          class="auth-form"
-          novalidate
-        >
-
-          <div class="form-heading">
-
-            <h2>
-              Создание аккаунта
-            </h2>
-
-            <p>
-              Зарегистрируйте администратора ресторана
-            </p>
-
-          </div>
-
-
-          <div class="form-grid">
-
-
-            <!-- ФИО -->
-
-            <label class="field field-full">
-
-              <span>
-                ФИО
-              </span>
-
-              <input
-                id="full-name"
-                type="text"
-                autocomplete="name"
-                placeholder="Иван Иванов"
-                maxlength="120"
-                required
-              >
-
-            </label>
-
-
-            <!-- Название ресторана -->
-
-            <label class="field">
-
-              <span>
-                Название ресторана
-              </span>
-
-              <input
-                id="restaurant-name"
-                type="text"
-                placeholder="Парк Сейфуллина"
-                maxlength="120"
-                required
-              >
-
-            </label>
-
-
-            <!-- Код ресторана -->
-
-            <label class="field">
-
-              <span>
-                Код ресторана
-              </span>
-
-              <input
-                id="restaurant-code"
-                type="text"
-                placeholder="02-014"
-                maxlength="30"
-                required
-              >
-
-            </label>
-
-
-            <!-- Email -->
-
-            <label class="field field-full">
-
-              <span>
-                Электронная почта
-              </span>
-
-              <input
-                id="register-email"
-                type="email"
-                autocomplete="email"
-                placeholder="name@example.com"
-                required
-              >
-
-            </label>
-
-
-            <!-- Пароль -->
-
-            <label class="field">
-
-              <span>
-                Пароль
-              </span>
-
-              <div class="password-wrap">
-
-                <input
-                  id="register-password"
-                  type="password"
-                  autocomplete="new-password"
-                  placeholder="Минимум 6 символов"
-                  minlength="6"
-                  required
-                >
-
-                <button
-                  class="password-toggle"
-                  type="button"
-                  data-target="register-password"
-                  aria-label="Показать пароль"
-                >
-                  Показать
-                </button>
-
-              </div>
-
-            </label>
-
-
-            <!-- Повтор пароля -->
-
-            <label class="field">
-
-              <span>
-                Повторите пароль
-              </span>
-
-              <div class="password-wrap">
-
-                <input
-                  id="confirm-password"
-                  type="password"
-                  autocomplete="new-password"
-                  placeholder="Повторите пароль"
-                  minlength="6"
-                  required
-                >
-
-                <button
-                  class="password-toggle"
-                  type="button"
-                  data-target="confirm-password"
-                  aria-label="Показать пароль"
-                >
-                  Показать
-                </button>
-
-              </div>
-
-            </label>
-
-          </div>
-
-
-          <!-- Подтверждение -->
-
-          <label class="agreement">
-
-            <input
-              id="agreement"
-              type="checkbox"
-              required
-            >
-
-            <span>
-              Я подтверждаю правильность введенных данных
-            </span>
-
-          </label>
-
-
-          <!-- Создание аккаунта -->
-
-          <button
-            class="primary-button"
-            type="submit"
-          >
-
-            <span class="button-text">
-              Создать аккаунт
-            </span>
-
-            <span
-              class="spinner"
-              aria-hidden="true"
-            ></span>
-
-          </button>
-
-        </form>
-
-
-        <!-- Footer -->
 
         <p class="footer-note">
-          izakaz | Система заказа и инвентаризации
+          izakaz | Модульная система заказа и инвентаризации для ресторанов
         </p>
 
       </div>
@@ -559,18 +188,13 @@
 
   </main>
 
+  <!-- SUPABASE -->
 
-  <!-- =====================================================
-       SUPABASE
-  ====================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script src="js/version.js"></script>
-
-  <script src="js/supabase-config.js"></script>
-
-  <script src="js/auth.js"></script>
+  <script src="shared/js/supabase-config.js"></script>
+  <script src="shared/js/auth-service.js"></script>
+  <script src="auth/auth.js"></script>
 
 </body>
 </html>

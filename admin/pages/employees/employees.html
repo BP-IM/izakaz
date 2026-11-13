@@ -1,0 +1,105 @@
+
+<section class="employees-page">
+
+  <div class="content-heading">
+    <div>
+      <h2>Сотрудники</h2>
+      <p>Управление доступом сотрудников ресторанов</p>
+    </div>
+
+    <button
+      id="employeeAddBtn"
+      class="btn btn-primary"
+      type="button"
+      disabled
+      title="Будет доступно после подключения регистрации">
+      + Добавить сотрудника
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+
+  <div class="ui-stats-grid">
+    <div class="stat-card">
+      <span>Всего сотрудников</span>
+      <strong id="employeeStatTotal">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Активные</span>
+      <strong id="employeeStatActive">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Заблокированные</span>
+      <strong id="employeeStatBlocked">—</strong>
+    </div>
+  </div>
+
+  <!-- EMPLOYEES LIST -->
+
+  <section class="panel">
+
+    <div class="ui-toolbar">
+
+      <input
+        id="employeeSearch"
+        class="ui-input ui-toolbar-grow"
+        type="search"
+        placeholder="Поиск по имени или ресторану..."
+        aria-label="Поиск сотрудника">
+
+      <select
+        id="employeeRestaurantFilter"
+        class="ui-select employee-filter"
+        aria-label="Фильтр по ресторану">
+        <option value="all">Все рестораны</option>
+      </select>
+
+      <select
+        id="employeeStatusFilter"
+        class="ui-select employee-filter"
+        aria-label="Фильтр по статусу">
+        <option value="all">Все статусы</option>
+        <option value="active">Активные</option>
+        <option value="blocked">Заблокированные</option>
+      </select>
+
+      <button
+        id="employeeRefreshBtn"
+        class="btn btn-outline"
+        type="button">
+        Обновить
+      </button>
+
+    </div>
+
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <thead>
+          <tr>
+            <th>Сотрудник</th>
+            <th>Ресторан</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+
+        <tbody id="employeeTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="employeeEmpty"
+         class="ui-empty"
+         hidden>
+      Сотрудники не найдены
+    </div>
+
+    <div id="employeeError"
+         class="ui-error"
+         role="alert"
+         hidden>
+    </div>
+
+  </section>
+</section>

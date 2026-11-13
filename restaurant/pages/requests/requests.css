@@ -1,0 +1,1138 @@
+
+/* IZAKAZ — Restaurant Requests 8.3.2 */
+
+.rr-page {
+  --rr-yellow: #ffc400;
+  --rr-border: var(--border, #e5e7eb);
+  --rr-surface: var(--surface, #fff);
+  --rr-muted: var(--muted, #737984);
+  color: var(--text, #202124);
+}
+
+.rr-heading,
+.rr-heading-actions,
+.rr-panel-header,
+.rr-card-top,
+.rr-card-bottom,
+.rr-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.rr-heading { margin-bottom: 23px; }
+.rr-heading h2 {
+  margin: 5px 0 6px;
+  font-size: 27px;
+  font-weight: 800;
+}
+.rr-heading p,
+.rr-panel-header p {
+  margin: 0;
+  color: var(--rr-muted);
+  font-size: 12px;
+}
+
+.rr-eyebrow {
+  color: #927200;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.rr-btn {
+  padding: 11px 15px;
+  border: 1px solid var(--rr-border);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.rr-btn-primary {
+  background: var(--rr-yellow);
+  border-color: var(--rr-yellow);
+  color: #1c1c1c;
+}
+
+.rr-btn-secondary {
+  background: var(--rr-surface);
+  color: inherit;
+}
+
+.rr-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.rr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.rr-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--rr-surface);
+  border: 1px solid var(--rr-border);
+  border-radius: 13px;
+}
+
+.rr-stat > span {
+  color: var(--rr-muted);
+  font-size: 12px;
+}
+
+.rr-stat > strong {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.rr-stat > small {
+  color: var(--rr-muted);
+  font-size: 10px;
+}
+
+.rr-panel {
+  background: var(--rr-surface);
+  border: 1px solid var(--rr-border);
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.rr-panel-header { margin-bottom: 19px; }
+.rr-panel-header h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.rr-counter {
+  padding: 6px 10px;
+  background: #f1f2f4;
+  border-radius: 7px;
+  color: #656b75;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rr-filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.5fr) 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rr-field > span {
+  font-size: 11px;
+  color: var(--rr-muted);
+  font-weight: 700;
+}
+
+.rr-field input,
+.rr-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--rr-border);
+  border-radius: 9px;
+  background: var(--rr-surface);
+  color: inherit;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.rr-field input:focus,
+.rr-field select:focus {
+  border-color: #d4a400;
+  box-shadow: 0 0 0 3px rgba(255, 196, 0, .13);
+}
+
+.rr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rr-card {
+  padding: 17px 18px;
+  border: 1px solid var(--rr-border);
+  border-radius: 11px;
+  background: var(--rr-surface);
+}
+
+.rr-card-top { align-items: flex-start; }
+.rr-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.rr-card-id {
+  display: block;
+  margin-top: 6px;
+  color: var(--rr-muted);
+  font-size: 10px;
+  font-family: monospace;
+}
+
+.rr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.rr-badge-new { background: #e9f2ff; color: #1d5fb5; }
+.rr-badge-in_review { background: #fff0d1; color: #946000; }
+.rr-badge-approved,
+.rr-badge-completed { background: #e2f5e9; color: #197a48; }
+.rr-badge-rejected,
+.rr-badge-cancelled { background: #fde7e7; color: #af3a3a; }
+
+.rr-description {
+  margin: 12px 0;
+  color: var(--rr-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rr-card-bottom {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rr-border);
+  color: var(--rr-muted);
+  font-size: 11px;
+}
+
+.rr-unread {
+  margin-left: auto;
+  padding: 5px 9px;
+  background: var(--rr-yellow);
+  color: #202020;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rr-empty {
+  padding: 40px 18px;
+  text-align: center;
+  color: var(--rr-muted);
+  border: 1px dashed var(--rr-border);
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.rr-error {
+  background: #fff0f0;
+  border: 1px solid #eeb9b9;
+  color: #a22b2b;
+  padding: 13px;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.rr-pagination {
+  padding-top: 18px;
+  color: var(--rr-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .rr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .rr-heading { align-items: flex-start; flex-direction: column; }
+  .rr-heading-actions { width: 100%; justify-content: flex-start; }
+  .rr-filters { grid-template-columns: 1fr; }
+  .rr-panel { padding: 14px; }
+  .rr-stats { gap: 9px; }
+  .rr-stat { padding: 14px; }
+  .rr-stat > strong { font-size: 25px; }
+  .rr-card-top { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 380px) {
+  .rr-heading-actions { flex-wrap: wrap; }
+}
+
+
+/* 8.3.3 — New request modal */
+.rr-modal[hidden]{display:none!important}.rr-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}.rr-modal-backdrop{position:absolute;inset:0;background:rgba(12,15,19,.65)}.rr-dialog{position:relative;z-index:1;width:min(760px,100%);max-height:min(92vh,980px);display:flex;flex-direction:column;background:var(--rr-surface);color:inherit;border:1px solid var(--rr-border);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.25);overflow:hidden}.rr-dialog-head{padding:20px 23px;border-bottom:1px solid var(--rr-border)}.rr-dialog-head h3{margin:5px 0 0;font-size:21px}.rr-close{border:0;background:transparent;font-size:28px;color:inherit;cursor:pointer}.rr-dialog form{display:flex;flex-direction:column;min-height:0;overflow:hidden}.rr-dialog-body{overflow:auto;padding:20px 23px;display:flex;flex-direction:column;gap:15px}.rr-dialog-actions{padding:16px 23px;border-top:1px solid var(--rr-border);justify-content:flex-end}.rr-form-section{border-top:1px solid var(--rr-border);padding-top:17px;display:flex;flex-direction:column;gap:12px}.rr-form-section[hidden]{display:none}.rr-form-section h4{margin:0;font-size:14px}.rr-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rr-help{margin:0;color:var(--rr-muted);font-size:11px;line-height:1.5}.rr-file-list{display:flex;flex-wrap:wrap;gap:8px}.rr-file-list span{padding:5px 8px;background:#f1f2f4;color:#555;border-radius:6px;font-size:11px}.rr-form-feedback:empty{display:none}
+@media(max-width:1050px){.rr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.rr-heading{align-items:flex-start;flex-direction:column}.rr-heading-actions{width:100%;justify-content:flex-start}.rr-filters,.rr-form-grid{grid-template-columns:1fr}.rr-panel{padding:14px}.rr-stats{gap:9px}.rr-stat{padding:14px}.rr-stat>strong{font-size:25px}.rr-card-top{flex-direction:column;align-items:flex-start}.rr-modal{padding:7px}.rr-dialog{max-height:97vh}.rr-dialog-body{padding:15px}.rr-dialog-head,.rr-dialog-actions{padding:14px}}
+
+
+
+
+/* ==========================================================
+   IZAKAZ v0.3.0
+   Restaurant Requests — Shared Modal Integration
+   ========================================================== */
+
+/* Shared modal width */
+.ui-modal:has(> .rr-create-shared-form) {
+  width: min(100%, 760px);
+  max-height: calc(100dvh - 32px);
+}
+
+/* Shared modal form layout */
+.ui-modal > .rr-create-shared-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Scrollable fields */
+.ui-modal
+  > .rr-create-shared-form
+  > .rr-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 20px 24px;
+}
+
+/* Fixed action buttons */
+.ui-modal
+  > .rr-create-shared-form
+  > .rr-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+  flex: 0 0 auto;
+
+  padding: 17px 24px;
+
+  border-top: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+}
+
+/* Validation errors */
+.ui-modal
+  > .rr-create-shared-form
+  .rr-form-feedback {
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ui-modal
+    > .rr-create-shared-form
+    > .rr-dialog-body {
+    padding: 15px;
+  }
+
+  .ui-modal
+    > .rr-create-shared-form
+    > .rr-dialog-actions {
+    padding: 15px;
+  }
+
+  .ui-modal
+    > .rr-create-shared-form
+    > .rr-dialog-actions
+    .rr-btn {
+    white-space: normal;
+  }
+}
+
+
+/* ============================================
+   IZAKAZ — Просмотр заявки: кнопки модального окна
+   ============================================ */
+
+/* Кнопка X */
+.ui-modal-overlay:has(.rr-request-details)
+.ui-modal-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+
+  background: #f8f9fa;
+  color: #727782;
+
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+  box-shadow: none;
+
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ui-modal-overlay:has(.rr-request-details)
+.ui-modal-header button:hover {
+  background: #f1f2f4;
+  color: #191b20;
+  border-color: #cfd3d9;
+}
+
+/* Нижняя панель */
+.rr-request-details .ui-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 24px;
+  padding: 20px 0 0;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Кнопка Закрыть */
+.rr-request-details .ui-modal-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 110px;
+  min-height: 42px;
+  padding: 10px 20px;
+
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+
+  background: #f5f6f8;
+  color: #202329;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  cursor: pointer;
+  box-shadow: none;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.rr-request-details .ui-modal-footer button:hover {
+  background: #e9ebef;
+  border-color: #cfd3d9;
+}
+
+.rr-request-details .ui-modal-footer button:focus-visible,
+.ui-modal-overlay:has(.rr-request-details)
+.ui-modal-header button:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   IZAKAZ — Requests Chat
+   ========================================== */
+
+.rr-chat {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+
+.rr-chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rr-chat-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rr-chat-state {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f3f4f6;
+  color: #555d69;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rr-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 110px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8f9fb;
+}
+
+.rr-chat-bubble {
+  max-width: 85%;
+  min-width: 90px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rr-chat-own {
+  align-self: flex-end;
+  background: #fff1ba;
+  border: 1px solid #f3da80;
+}
+
+.rr-chat-other {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.rr-chat-author {
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #555d69;
+}
+
+.rr-chat-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #202329;
+  white-space: pre-wrap;
+}
+
+.rr-chat-time {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  color: #81858d;
+  text-align: right;
+}
+
+.rr-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rr-chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.rr-chat-input:focus {
+  outline: none;
+  border-color: #e5ad00;
+  box-shadow: 0 0 0 3px #ffc40025;
+}
+
+.rr-chat-send {
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid #ffc400;
+  border-radius: 10px;
+  background: #ffc400;
+  color: #202329;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rr-chat-send:hover {
+  background: #e6b000;
+}
+
+.rr-chat-send:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.rr-chat-empty,
+.rr-chat-closed {
+  margin: 0;
+  padding: 12px 0;
+  color: #81858d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.rr-chat-feedback {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #555d69;
+}
+
+.rr-chat-feedback[data-error="true"] {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .rr-chat-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rr-chat-send {
+    width: 100%;
+  }
+
+  .rr-chat-bubble {
+    max-width: 94%;
+  }
+}
+
+
+
+/* ==========================================
+   IZAKAZ — Requests chat attachments
+   ========================================== */
+
+.rr-chat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rr-chat-toolbar .rr-chat-heading {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.rr-chat-state[data-online="true"] {
+  background: #e9f8ee;
+  color: #16803c;
+}
+
+.rr-chat-refresh,
+.rr-chat-attach {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  background: #fff;
+  color: #30343b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rr-chat-refresh:hover,
+.rr-chat-attach:hover {
+  background: #f4f5f7;
+}
+
+.rr-chat-composer {
+  margin-top: 12px;
+}
+
+.rr-chat-composer .rr-chat-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rr-chat-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rr-chat-actions .rr-chat-send {
+  min-width: 115px;
+}
+
+.rr-chat-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rr-chat-attachment {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rr-chat-file-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #202329;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rr-chat-file-button:hover {
+  border-color: #d4af32;
+  background: #fffdf5;
+}
+
+.rr-chat-file-type {
+  flex-shrink: 0;
+  padding: 7px 9px;
+  background: #f3f4f6;
+  border-radius: 7px;
+  color: #555d69;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rr-chat-file-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.rr-chat-file-info strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rr-chat-file-info small {
+  color: #81858d;
+  font-size: 11px;
+}
+
+.rr-chat-image-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rr-chat-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 9px;
+  object-fit: contain;
+}
+
+.rr-chat-selected-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.rr-chat-selected-files[hidden] {
+  display: none;
+}
+
+.rr-chat-selected-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #383e47;
+  overflow-wrap: anywhere;
+}
+
+.rr-chat-selected-item button {
+  border: 0;
+  background: transparent;
+  color: #81858d;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.rr-chat-selected-item button:hover {
+  color: #dc2626;
+}
+
+.rr-chat-note {
+  margin: 9px 0 0;
+  color: #81858d;
+  font-size: 11px;
+}
+
+.rr-chat-attach:disabled,
+.rr-chat-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .rr-chat-actions {
+    flex-wrap: wrap;
+  }
+
+  .rr-chat-actions .rr-chat-send,
+  .rr-chat-actions .rr-chat-attach {
+    flex: 1;
+  }
+
+  .rr-chat-toolbar {
+    align-items: flex-start;
+  }
+
+  .rr-chat-refresh {
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================
+   IZAKAZ — Chat composer layout fix
+   ========================================== */
+
+.rr-request-details .rr-chat-form {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.rr-request-details .rr-chat-composer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+.rr-request-details .rr-chat-input {
+  display: block;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 95px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 14px;
+  flex: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.rr-request-details .rr-chat-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0;
+  gap: 12px;
+}
+
+.rr-request-details .rr-chat-actions .rr-chat-attach,
+.rr-request-details .rr-chat-actions .rr-chat-send {
+  width: auto;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 20px;
+}
+
+@media (max-width: 600px) {
+  .rr-request-details .rr-chat-actions {
+    flex-wrap: wrap;
+  }
+
+  .rr-request-details .rr-chat-actions .rr-chat-attach,
+  .rr-request-details .rr-chat-actions .rr-chat-send {
+    flex: 1;
+  }
+}
+
+
+
+/* ==============================================
+   IZAKAZ — Restaurant Requests History
+   ============================================== */
+
+.rr-history-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 17px;
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  background: #fff;
+  color: #252930;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rr-history-trigger:hover {
+  background: #fff9e4;
+  border-color: #e5bd3c;
+}
+
+.rr-history-content {
+  padding: 24px 30px;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.rr-history-intro {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: #81858d;
+}
+
+.rr-history-day {
+  margin-bottom: 28px;
+}
+
+.rr-history-date {
+  margin: 0 0 12px;
+  color: #777e89;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.rr-history-day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rr-history-event {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 15px 17px;
+  border: 1px solid #e9eaee;
+  border-left: 4px solid #d1d5db;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.rr-history-event[data-tone="created"] {
+  border-left-color: #60a5fa;
+}
+
+.rr-history-event[data-tone="updated"] {
+  border-left-color: #f5bd2a;
+}
+
+.rr-history-event[data-tone="review"] {
+  border-left-color: #a78bfa;
+}
+
+.rr-history-event[data-tone="approved"],
+.rr-history-event[data-tone="completed"] {
+  border-left-color: #34b779;
+}
+
+.rr-history-event[data-tone="rejected"],
+.rr-history-event[data-tone="cancelled"] {
+  border-left-color: #f87171;
+}
+
+.rr-history-time {
+  padding-top: 2px;
+  color: #727985;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-history-event-main {
+  min-width: 0;
+}
+
+.rr-history-event-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.rr-history-action {
+  color: #22262c;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rr-history-request-title {
+  color: #303640;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rr-history-author {
+  margin-top: 7px;
+  color: #858b95;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rr-history-comment {
+  margin: 9px 0 0;
+  color: #646b76;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.rr-history-controls {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.rr-history-primary,
+.rr-history-secondary {
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rr-history-primary {
+  border: 1px solid #ffc400;
+  background: #ffc400;
+  color: #222;
+}
+
+.rr-history-secondary {
+  border: 1px solid #e2e5e9;
+  background: #f5f6f8;
+  color: #30343b;
+}
+
+.rr-history-primary:hover {
+  background: #e9b500;
+}
+
+.rr-history-secondary:hover {
+  background: #e8eaee;
+}
+
+.rr-history-primary:disabled,
+.rr-history-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rr-history-feedback[data-error="true"] {
+  margin-bottom: 14px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.rr-history-empty {
+  padding: 40px 15px;
+  text-align: center;
+  color: #858b95;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .rr-history-content {
+    padding: 18px 16px;
+  }
+
+  .rr-history-event {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .rr-history-time {
+    font-size: 12px;
+  }
+
+  .rr-history-controls {
+    justify-content: stretch;
+  }
+
+  .rr-history-controls button {
+    flex: 1;
+  }
+}

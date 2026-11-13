@@ -1,0 +1,76 @@
+
+/* IZAKAZ v0.3.0 — Dashboard */
+
+.dashboard-page .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.dashboard-page .stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.dashboard-page .stat-card > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-page .stat-card > strong {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dashboard-page .stat-card > small {
+  color: #a0a4aa;
+  font-size: 11px;
+}
+
+.dashboard-page .dashboard-sections {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+.dashboard-page .panel .muted {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.dashboard-page .system-info {
+  display: grid;
+  gap: 14px;
+}
+
+.dashboard-page .system-info > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-page .system-info > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dashboard-page .system-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-page .system-info strong {
+  font-size: 12px;
+}
+
+@media (max-width: 950px) {
+  .dashboard-page .dashboard-stats,
+  .dashboard-page .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+}

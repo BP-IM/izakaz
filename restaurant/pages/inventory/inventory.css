@@ -1,0 +1,1210 @@
+
+/* =========================================================
+   IZAKAZ v0.3.0
+   RESTAURANT PANEL — INVENTORY
+   ========================================================= */
+
+/* -------------------------
+   BASE
+------------------------- */
+
+.ri-page {
+  --ri-border: var(--border-color, #e5e7eb);
+  --ri-bg: var(--surface, #ffffff);
+  --ri-muted-bg: var(--surface-secondary, #f8fafc);
+  --ri-text: var(--text-primary, #111827);
+  --ri-muted: var(--text-secondary, #6b7280);
+  --ri-accent: var(--primary-color, #2563eb);
+  --ri-success: #16a34a;
+  --ri-warning: #d97706;
+  --ri-danger: #dc2626;
+
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+  color: var(--ri-text);
+}
+
+.ri-page *,
+.ri-page *::before,
+.ri-page *::after {
+  box-sizing: border-box;
+}
+
+.ri-page [hidden] {
+  display: none !important;
+}
+
+.ri-page button,
+.ri-page input,
+.ri-page select {
+  font: inherit;
+}
+
+.ri-page button {
+  cursor: pointer;
+}
+
+.ri-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ri-page :is(button, input, select):focus-visible {
+  outline: 2px solid var(--ri-accent);
+  outline-offset: 3px;
+}
+
+.ri-page h2,
+.ri-page h3,
+.ri-page p {
+  margin: 0;
+}
+
+/* -------------------------
+   HEADER
+------------------------- */
+
+.ri-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.ri-header h2 {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+
+.ri-header p {
+  color: var(--ri-muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.ri-section-heading {
+  margin-bottom: 18px;
+}
+
+.ri-section-heading h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ri-section-heading p {
+  margin-top: 6px;
+  color: var(--ri-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* -------------------------
+   ERROR
+------------------------- */
+
+.ri-page .ui-error {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* -------------------------
+   CALENDAR
+------------------------- */
+
+.ri-calendar-card {
+  background: var(--ri-bg);
+  border: 1px solid var(--ri-border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.ri-calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.ri-calendar-heading h3 {
+  font-size: 20px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.ri-calendar-today {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-muted-bg);
+  border-radius: 999px;
+  color: var(--ri-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ri-weekdays,
+.ri-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ri-weekdays {
+  margin-bottom: 10px;
+}
+
+.ri-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ri-muted);
+  font-weight: 650;
+  padding: 8px 0;
+}
+
+.ri-calendar-grid {
+  align-items: stretch;
+}
+
+.ri-calendar-empty {
+  min-height: 90px;
+}
+
+.ri-calendar-day {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 100px;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-bg);
+  color: var(--ri-text);
+  text-align: left;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ri-calendar-day:hover:not(:disabled) {
+  border-color: var(--ri-accent);
+  background: var(--ri-muted-bg);
+}
+
+.ri-calendar-day.is-selected {
+  border: 2px solid var(--ri-accent);
+  padding: 12px;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.ri-calendar-day.is-today .ri-day-number {
+  background: var(--ri-accent);
+  color: #fff;
+}
+
+.ri-calendar-day.is-future {
+  opacity: 0.55;
+}
+
+.ri-calendar-day.is-locked {
+  background: var(--ri-muted-bg);
+}
+
+.ri-calendar-day.is-completed {
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.ri-calendar-day.is-skipped {
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.ri-day-number {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ri-day-status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ri-day-status[data-status="not_started"] {
+  color: var(--ri-muted);
+  background: var(--ri-muted-bg);
+}
+
+.ri-day-status[data-status="in_progress"] {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.ri-day-status[data-status="saved"] {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.ri-day-status[data-status="completed"] {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.ri-day-status[data-status="skipped"] {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.ri-day-status[data-status="locked"] {
+  color: var(--ri-muted);
+  background: var(--ri-muted-bg);
+}
+
+/* -------------------------
+   CALENDAR LEGEND
+------------------------- */
+
+.ri-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 18px 0 26px;
+}
+
+.ri-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ri-muted);
+}
+
+.ri-calendar-legend span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+.ri-calendar-legend [data-ri-legend="in_progress"]::before {
+  background: #f59e0b;
+}
+
+.ri-calendar-legend [data-ri-legend="saved"]::before {
+  background: #3b82f6;
+}
+
+.ri-calendar-legend [data-ri-legend="completed"]::before {
+  background: #22c55e;
+}
+
+.ri-calendar-legend [data-ri-legend="skipped"]::before {
+  background: #ef4444;
+}
+
+/* -------------------------
+   SELECTED DAY
+------------------------- */
+
+.ri-selected-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 24px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-bg);
+  border-radius: 16px;
+}
+
+.ri-selected-day-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ri-selected-day-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ri-selected-day-info p {
+  color: var(--ri-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ri-selected-day-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* -------------------------
+   COUNT PAGE HEADING
+------------------------- */
+
+.ri-count-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.ri-count-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ri-count-title h3 {
+  font-size: 20px;
+  font-weight: 750;
+}
+
+/* -------------------------
+   PROGRESS CARD
+------------------------- */
+
+.ri-progress-card {
+  padding: 22px 24px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-bg);
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+
+.ri-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+#riProgressPercent {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.ri-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ri-muted-bg);
+  overflow: hidden;
+}
+
+.ri-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--ri-success);
+  transition: width 0.3s ease;
+}
+
+.ri-progress-stats {
+  display: flex;
+  justify-content: flex-start;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.ri-progress-stats span {
+  font-size: 13px;
+  color: var(--ri-muted);
+}
+
+.ri-progress-stats strong {
+  color: var(--ri-text);
+  font-weight: 750;
+  margin-left: 3px;
+}
+
+/* -------------------------
+   TOOLBAR
+------------------------- */
+
+.ri-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ri-search,
+.ri-filter {
+  height: 43px;
+  border-radius: 10px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-bg);
+  color: var(--ri-text);
+  padding: 0 14px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ri-search:focus,
+.ri-filter:focus {
+  border-color: var(--ri-accent);
+}
+
+.ri-search {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+
+.ri-filter {
+  width: 190px;
+  flex-shrink: 0;
+}
+
+/* -------------------------
+   PRODUCTS / CATEGORIES
+------------------------- */
+
+.ri-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100px;
+}
+
+.ri-category {
+  border: 1px solid var(--ri-border);
+  border-radius: 15px;
+  background: var(--ri-bg);
+  overflow: hidden;
+}
+
+.ri-category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+  background: var(--ri-muted-bg);
+  border-bottom: 1px solid var(--ri-border);
+}
+
+.ri-category-title {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ri-category-count {
+  color: var(--ri-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ri-category-products {
+  display: flex;
+  flex-direction: column;
+}
+
+.ri-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ri-border);
+}
+
+.ri-product:last-child {
+  border-bottom: 0;
+}
+
+.ri-product:hover {
+  background: var(--ri-muted-bg);
+}
+
+.ri-product-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ri-product-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ri-product-code {
+  margin-top: 5px;
+  color: var(--ri-muted);
+  font-size: 11px;
+}
+
+.ri-product-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.ri-product-total {
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-product-total.is-empty {
+  color: var(--ri-muted);
+  font-weight: 500;
+}
+
+.ri-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+/* -------------------------
+   COUNT INPUTS / COUNT LINES
+------------------------- */
+
+.ri-count-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ri-count-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ri-count-field label {
+  font-size: 12px;
+  color: var(--ri-muted);
+  font-weight: 650;
+}
+
+.ri-count-field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-bg);
+  color: var(--ri-text);
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-count-field input:focus {
+  border-color: var(--ri-accent);
+  outline: 2px solid rgba(37, 99, 235, 0.1);
+}
+
+.ri-count-field input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--ri-muted-bg);
+}
+
+.ri-count-field small {
+  font-size: 11px;
+  color: var(--ri-muted);
+  line-height: 1.4;
+}
+
+.ri-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ri-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--ri-border);
+  border-radius: 10px;
+  background: var(--ri-muted-bg);
+  padding: 12px;
+}
+
+.ri-entry-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.ri-entry-details strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ri-entry-details small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ri-muted);
+}
+
+.ri-entry-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* -------------------------
+   COUNT ACTIONS
+------------------------- */
+
+.ri-count-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  padding: 16px 20px;
+  border: 1px solid var(--ri-border);
+  border-radius: 14px;
+  background: var(--ri-bg);
+  box-shadow: 0 -5px 24px rgba(0, 0, 0, 0.04);
+}
+
+#riSaveIndicator {
+  color: var(--ri-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#riSaveIndicator.is-saved {
+  color: var(--ri-success);
+}
+
+#riSaveIndicator.is-error {
+  color: var(--ri-danger);
+}
+
+#riSaveIndicator.is-saving {
+  color: var(--ri-warning);
+}
+
+.ri-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------
+   EMPTY STATE
+------------------------- */
+
+.ri-empty-state {
+  padding: 45px 25px;
+  border-radius: 16px;
+  background: var(--ri-muted-bg);
+  border: 1px dashed var(--ri-border);
+  text-align: center;
+  color: var(--ri-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* -------------------------
+   LOADING
+------------------------- */
+
+.ri-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 35px 20px;
+  color: var(--ri-muted);
+  font-size: 13px;
+}
+
+.ri-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ri-border);
+  border-top-color: var(--ri-accent);
+  border-radius: 50%;
+  animation: ri-spin 0.7s linear infinite;
+}
+
+@keyframes ri-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------------------------
+   TABLET
+------------------------- */
+
+@media (max-width: 900px) {
+  .ri-calendar-day {
+    min-height: 88px;
+    padding: 10px;
+  }
+
+  .ri-calendar-day.is-selected {
+    padding: 9px;
+  }
+
+  .ri-selected-day {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ri-selected-day-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .ri-count-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ri-action-buttons {
+    justify-content: flex-end;
+  }
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media (max-width: 600px) {
+  .ri-page {
+    padding-top: 2px;
+    padding-bottom: 24px;
+  }
+
+  .ri-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .ri-header h2 {
+    font-size: 22px;
+  }
+
+  .ri-header p {
+    font-size: 12px;
+  }
+
+  .ri-calendar-card {
+    padding: 14px 10px;
+    border-radius: 13px;
+  }
+
+  .ri-calendar-heading {
+    padding: 0 5px;
+    margin-bottom: 18px;
+  }
+
+  .ri-calendar-heading h3 {
+    font-size: 17px;
+  }
+
+  .ri-calendar-today {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .ri-weekdays,
+  .ri-calendar-grid {
+    gap: 4px;
+  }
+
+  .ri-weekdays span {
+    font-size: 10px;
+  }
+
+  .ri-calendar-empty {
+    min-height: 68px;
+  }
+
+  .ri-calendar-day {
+    min-height: 71px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    gap: 5px;
+  }
+
+  .ri-calendar-day.is-selected {
+    padding: 5px 3px;
+  }
+
+  .ri-day-number {
+    min-width: 25px;
+    height: 25px;
+    font-size: 12px;
+  }
+
+  .ri-day-status {
+    width: 100%;
+    justify-content: center;
+    padding: 4px 2px;
+    font-size: 8px;
+    line-height: 1.1;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .ri-calendar-legend {
+    gap: 9px 13px;
+  }
+
+  .ri-calendar-legend span {
+    font-size: 10px;
+  }
+
+  .ri-selected-day {
+    padding: 17px;
+  }
+
+  .ri-selected-day-info h3 {
+    font-size: 16px;
+  }
+
+  .ri-selected-day-actions {
+    flex-direction: column;
+  }
+
+  .ri-selected-day-actions .btn {
+    width: 100%;
+  }
+
+  .ri-count-heading {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .ri-count-title h3 {
+    font-size: 17px;
+  }
+
+  .ri-progress-card {
+    padding: 18px 15px;
+    border-radius: 12px;
+  }
+
+  .ri-progress-stats {
+    gap: 9px 16px;
+  }
+
+  .ri-progress-stats span {
+    font-size: 11px;
+  }
+
+  .ri-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ri-search,
+  .ri-filter {
+    width: 100%;
+    flex: auto;
+    min-width: 0;
+  }
+
+  .ri-category-heading {
+    padding: 14px;
+  }
+
+  .ri-product {
+    padding: 14px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ri-product-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .ri-product-name {
+    font-size: 12px;
+  }
+
+  .ri-count-fields {
+    gap: 8px;
+  }
+
+  .ri-count-field label {
+    font-size: 11px;
+  }
+
+  .ri-count-field input {
+    padding: 0 8px;
+  }
+
+  .ri-count-actions {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .ri-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .ri-action-buttons .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #riFinishInventory {
+    grid-column: 1 / -1;
+  }
+}
+
+/* -------------------------
+   DARK MODE SUPPORT
+------------------------- */
+
+[data-theme="dark"] .ri-page,
+.theme-dark .ri-page {
+  --ri-border: var(--border-color, #374151);
+  --ri-bg: var(--surface, #1f2937);
+  --ri-muted-bg: var(--surface-secondary, #111827);
+  --ri-text: var(--text-primary, #f9fafb);
+  --ri-muted: var(--text-secondary, #9ca3af);
+  --ri-accent: var(--primary-color, #60a5fa);
+}
+
+[data-theme="dark"] .ri-day-status[data-status="saved"],
+.theme-dark .ri-day-status[data-status="saved"] {
+  background: rgba(59, 130, 246, 0.13);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .ri-day-status[data-status="completed"],
+.theme-dark .ri-day-status[data-status="completed"] {
+  background: rgba(34, 197, 94, 0.13);
+  color: #86efac;
+}
+
+[data-theme="dark"] .ri-day-status[data-status="in_progress"],
+.theme-dark .ri-day-status[data-status="in_progress"] {
+  background: rgba(245, 158, 11, 0.13);
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .ri-day-status[data-status="skipped"],
+.theme-dark .ri-day-status[data-status="skipped"] {
+  background: rgba(239, 68, 68, 0.13);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .ri-page .ui-error,
+.theme-dark .ri-page .ui-error {
+  background: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+/* -------------------------
+   REDUCED MOTION
+------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ri-page *,
+  .ri-page *::before,
+  .ri-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===========================================================
+   IZAKAZ INVENTORY UI v2 — compact, scoped, responsive
+   =========================================================== */
+.ri-page #riCalendarScreen { padding-bottom: 108px; }
+.ri-page #riCalendarScreen .ri-selected-day:not([hidden]) {
+  position: sticky;
+  bottom: 12px;
+  z-index: 30;
+  box-shadow: 0 -5px 24px rgba(0,0,0,.09);
+  padding: 14px 20px;
+  margin-top: 12px;
+}
+.ri-page #riCalendarScreen .ri-selected-day-info {gap:4px;}
+.ri-page #riCalendarScreen .ri-selected-day-info p {font-size:12px;}
+.ri-page .ri-toolbar {gap:10px;}
+.ri-page #riProductFilter {width:170px;}
+.ri-page #riCategoryFilter {width:185px;}
+.ri-page #riCountScreen {padding-bottom:90px;}
+.ri-page .ri-count-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  gap:16px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.ri-page .ri-footer-progress {width: min(310px, 100%); flex:0 1 310px; min-width:180px;}
+.ri-page .ri-footer-summary-line {display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:12px;}
+.ri-page #riProgressPercent {font-size:13px;letter-spacing:0;}
+.ri-page .ri-footer-progress-track {height:5px;border-radius:99px;overflow:hidden;background:var(--ri-muted-bg);margin:5px 0;}
+.ri-page .ri-footer-subline {display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:10px;color:var(--ri-muted);}
+.ri-page #riSaveIndicator {font-size:10px;line-height:1.2;}
+.ri-page .ri-entry-list {margin-top:10px;gap:8px;}
+.ri-page .ri-count-table-wrap {overflow-x:auto;max-width:100%;border:1px solid var(--ri-border);border-radius:10px;}
+.ri-page .ri-count-table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;}
+.ri-page .ri-count-table th {background:var(--ri-muted-bg);color:var(--ri-muted);font-size:11px;font-weight:650;text-align:left;padding:8px 7px;border-bottom:1px solid var(--ri-border);}
+.ri-page .ri-count-table td {padding:7px;border-top:1px solid var(--ri-border);vertical-align:middle;}
+.ri-page .ri-count-table tr:first-child td {border-top:0;}
+.ri-page .ri-count-table .ri-col-person {width:24%;}
+.ri-page .ri-count-table .ri-col-qty {width:12%;}
+.ri-page .ri-count-table .ri-col-note {width:23%;}
+.ri-page .ri-count-table .ri-col-actions {width:17%;}
+.ri-page .ri-table-person {font-weight:650;overflow-wrap:anywhere;}
+.ri-page .ri-table-date {font-size:10px;color:var(--ri-muted);margin-top:3px;}
+.ri-page .ri-count-table input {width:100%;max-width:100%;height:32px;padding:5px 7px;border:1px solid var(--ri-border);border-radius:7px;background:var(--ri-bg);color:var(--ri-text);font:inherit;}
+.ri-page .ri-count-table input:disabled {border-color:transparent;background:transparent;opacity:1;}
+.ri-page .ri-count-table td.ri-cell-actions {white-space:normal;}
+.ri-page .ri-row-buttons {display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.ri-page .ri-row-buttons .btn {padding:6px 8px;font-size:11px;line-height:1.2;min-height:30px;}
+.ri-page .ri-table-add {margin-top:9px;}
+.ri-page .ri-product {padding:12px 16px;}
+.ri-page .ri-product-code {margin-top:2px;}
+.ri-page .ri-product-meta {margin-top:5px;}
+.ri-page .ri-category-heading {padding:12px 16px;}
+@media (max-width:1050px) {
+  .ri-page .ri-count-table {min-width:760px;}
+  .ri-page .ri-toolbar {flex-wrap:wrap;}
+  .ri-page .ri-search {flex-basis:100%;}
+  .ri-page #riProductFilter,.ri-page #riCategoryFilter {flex:1;width:auto;min-width:140px;}
+}
+@media (max-width:700px) {
+  .ri-page #riCalendarScreen {padding-bottom:136px;}
+  .ri-page #riCalendarScreen .ri-selected-day:not([hidden]) {bottom:6px;padding:10px;}
+  .ri-page .ri-count-actions {gap:10px;padding:10px;}
+  .ri-page .ri-footer-progress {flex:1 1 100%;width:100%;}
+  .ri-page .ri-toolbar {gap:8px;}
+  .ri-page .ri-action-buttons {display:flex;flex-wrap:wrap;width:100%;gap:6px;}
+  .ri-page .ri-action-buttons .btn {flex:1 1 auto;width:auto;}
+  .ri-page #riFinishInventory {grid-column:auto;}
+}
+
+
+/* INVENTORY v2 — COMPACT RESPONSIVE FOOTER */
+
+@media (max-width: 1050px) {
+  .ri-page .ri-count-actions {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    flex-grow: 0 !important;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .ri-page .ri-footer-progress {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .ri-page .ri-action-buttons {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ri-page .ri-count-actions {
+    flex-direction: column;
+    bottom: 0;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .ri-page .ri-footer-progress {
+    flex: 0 0 auto;
+  }
+
+  .ri-page .ri-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ri-page .ri-action-buttons .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 5px;
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .ri-page #riFinishInventory {
+    grid-column: auto;
+  }
+}
+

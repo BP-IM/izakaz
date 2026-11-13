@@ -1,0 +1,121 @@
+
+<section class="products-page">
+  <div class="content-heading">
+    <div>
+      <h2>Товары</h2>
+      <p>Управление общим каталогом товаров IZAKAZ</p>
+    </div>
+
+    <button
+      id="productAddBtn"
+      class="btn btn-primary"
+      type="button"
+      disabled
+      title="Будет доступно на этапе 7.4.2">
+      + Добавить товар
+    </button>
+  </div>
+
+  <div class="ui-stats-grid">
+    <div class="stat-card">
+      <span>Всего товаров</span>
+      <strong id="productStatTotal">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Активные</span>
+      <strong id="productStatActive">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Неактивные</span>
+      <strong id="productStatInactive">—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Без категории</span>
+      <strong id="productStatNoCategory">—</strong>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="ui-toolbar products-toolbar">
+      <input
+        id="productSearch"
+        class="ui-input ui-toolbar-grow"
+        type="search"
+        placeholder="Поиск по коду или названию..."
+        aria-label="Поиск товаров">
+
+      <select
+        id="productCategoryFilter"
+        class="ui-select"
+        aria-label="Категория товара">
+        <option value="all">Все категории</option>
+      </select>
+
+      <select id="productSupplierFilter" class="ui-select" aria-label="Поставщик товара">
+        <option value="all">Все поставщики</option>
+        <option value="Cola">Cola</option>
+        <option value="ABL">ABL</option>
+        <option value="none">Не назначен</option>
+      </select>
+
+      <select
+        id="productStatusFilter"
+        class="ui-select"
+        aria-label="Статус товара">
+        <option value="all">Все статусы</option>
+        <option value="active">Активные</option>
+        <option value="inactive">Неактивные</option>
+      </select>
+
+      <button
+        id="productRefreshBtn"
+        class="btn btn-outline"
+        type="button">
+        Обновить
+      </button>
+    </div>
+
+    <div class="products-selection-bar">
+      <span id="productSelectedCount">Выбрано: 0</span>
+      <button id="productBulkSupplierBtn" class="btn btn-secondary btn-sm" type="button" disabled>Назначить поставщика</button>
+      <button id="productClearSelectionBtn" class="btn btn-outline btn-sm" type="button" disabled>Снять выделение</button>
+    </div>
+
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <thead>
+          <tr>
+            <th><input id="productSelectAll" type="checkbox" aria-label="Выбрать все товары в текущем фильтре"></th>
+            <th>Код iiko</th>
+            <th>Наименование</th>
+            <th>Категория</th>
+            <th>Поставщик</th>
+            <th>Ед.</th>
+            <th>Кейс / Сливс</th>
+            <th>Рестораны</th>
+            <th>Общий статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+
+    <div
+      id="productEmpty"
+      class="ui-empty"
+      hidden>
+      Товары не найдены
+    </div>
+
+    <div
+      id="productListError"
+      class="ui-error"
+      role="alert"
+      hidden>
+    </div>
+  </section>
+</section>

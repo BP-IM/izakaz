@@ -1,0 +1,105 @@
+
+<section class="rd-page">
+  <header class="rd-header">
+    <div>
+      <h2>Поставки</h2>
+      <p>Подтверждённые заказы ресторана</p>
+    </div>
+
+    <button
+      type="button"
+      class="rd-refresh"
+      id="rdRefresh"
+    >
+      Обновить
+    </button>
+  </header>
+
+
+<div class="rd-tabs" role="group" aria-label="Раздел поставок">
+    <button
+        type="button"
+        class="rd-tab is-active"
+        data-delivery-tab="pending"
+    >
+        Поставки
+        <span id="rdPendingCount">0</span>
+    </button>
+
+    <button
+        type="button"
+        class="rd-tab"
+        data-delivery-tab="archive"
+    >
+        Архив
+        <span id="rdArchiveCount">0</span>
+    </button>
+</div>
+
+
+
+<div class="rd-filter-panel">
+
+  <!-- Поставщик -->
+  <div class="rd-filters">
+    <button class="rd-filter is-active"
+            data-supplier="all" type="button">
+      Все
+    </button>
+
+    <button class="rd-filter"
+            data-supplier="Cola" type="button">
+      Cola
+    </button>
+
+    <button class="rd-filter"
+            data-supplier="ABL" type="button">
+      ABL
+    </button>
+  </div>
+
+  <!-- Период поставки -->
+  <div class="rd-period-filters">
+
+    <button class="rd-period is-active"
+            data-period="week" type="button">
+      Текущая неделя
+    </button>
+
+    <button class="rd-period"
+            data-period="next-week" type="button">
+      Следующая неделя
+    </button>
+
+    <button class="rd-period"
+            data-period="month" type="button">
+      Текущий месяц
+    </button>
+
+    <button class="rd-period"
+            data-period="all" type="button">
+      Все даты
+    </button>
+
+    <label class="rd-date-picker">
+      <span>По дате</span>
+      <input type="date" id="rdDeliveryDate">
+    </label>
+
+  </div>
+
+  <div class="rd-filter-summary"
+       id="rdFilterSummary"
+       aria-live="polite">
+  </div>
+
+</div>
+
+
+  <div class="rd-content" id="rdContent">
+    <div class="rd-empty">
+      <h3>Поставки</h3>
+      <p>Раздел готов к подключению заказов</p>
+    </div>
+  </div>
+</section>

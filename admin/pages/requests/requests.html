@@ -1,0 +1,104 @@
+
+<section class="requests-page">
+  <div class="content-heading">
+    <div>
+      <h1>Заявки</h1>
+      <p>Обращения ресторанов и история обработки</p>
+    </div>
+    <div class="rq-heading-actions">
+      <button id="rqRefresh" class="btn btn-outline" type="button">
+        Обновить
+      </button>
+      <button id="rqCreateTest" class="btn btn-primary" type="button">
+        + Тестовая заявка
+      </button>
+    </div>
+  </div>
+
+  <div class="ui-stats-grid rq-stats">
+    <div class="stat-card">
+      <span>Всего заявок</span>
+      <strong id="rqStatAll">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Новые</span>
+      <strong id="rqStatNew">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>На рассмотрении</span>
+      <strong id="rqStatReview">—</strong>
+    </div>
+  </div>
+
+  <div class="panel rq-panel">
+    <div class="rq-filters">
+      <label class="ui-field">
+        <span>Ресторан</span>
+        <select id="rqRestaurant" class="ui-select">
+          <option value="all">Все рестораны</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Категория</span>
+        <select id="rqCategory" class="ui-select">
+          <option value="all">Все категории</option>
+          <option value="product_add">Товары</option>
+          <option value="product_change">Изменение товара</option>
+          <option value="other">Прочее</option>
+        </select>
+      </label>
+
+      <label class="ui-field">
+        <span>Статус</span>
+        <select id="rqStatus" class="ui-select">
+          <option value="all">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_review">На рассмотрении</option>
+          <option value="approved">Одобрена</option>
+          <option value="completed">Выполнена</option>
+          <option value="rejected">Отклонена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="ui-field rq-search">
+      <span>Поиск среди загруженных заявок</span>
+      <input
+        id="rqSearch"
+        class="ui-input"
+        type="search"
+        placeholder="Название, описание, номер заявки..."
+      >
+    </label>
+  </div>
+
+  <div id="rqError" class="ui-error" hidden></div>
+
+  <div class="panel rq-panel">
+    <div class="rq-section-head">
+      <div>
+        <h2>Список заявок</h2>
+        <p id="rqInfo">Загрузка...</p>
+      </div>
+    </div>
+
+    <div id="rqList" class="rq-list"></div>
+
+    <div id="rqEmpty" class="ui-empty" hidden>
+      По выбранным фильтрам заявок нет.
+    </div>
+
+    <div class="rq-footer">
+      <button
+        id="rqLoadMore"
+        class="btn btn-outline"
+        type="button"
+        hidden
+      >
+        Показать ещё
+      </button>
+    </div>
+  </div>
+</section>
