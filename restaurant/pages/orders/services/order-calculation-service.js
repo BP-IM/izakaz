@@ -533,26 +533,20 @@
 
 
 // ==========================================
-// DELIVERY INCLUDED IN COUNT
+// CONFIRMED DELIVERIES FOR FORECAST
 // ==========================================
 
-    function buildCountDayDeliveries(
+    function buildForecastDeliveries(
         confirmedOrders,
         countDate,
         todayDeliveryIncluded,
         products
     ) {
-        // If the delivery was counted already,
-        // never add it for the second time.
-        if (todayDeliveryIncluded !== false) {
-        return [];
-        }
-
         const todayOrders = confirmedOrders.filter(
         order => order.deliveryDate === countDate
         );
 
-        if (!todayOrders.length) {
+        if (todayDeliveryIncluded === false && !todayOrders.length) {
         throw new Error(
             "Выбрано «Не учитывать», но на " +
             countDate +
@@ -565,9 +559,26 @@
         products.map(product => product.id)
         );
 
+        // Do not merge different arrival dates: each delivery becomes
+        // available on the following day in the forecast calculator.
         const totals = new Map();
 
-        for (const order of todayOrders) {
+        for (const order of confirmedOrders) {
+        // Earlier deliveries are already represented by counted stock.
+        if (order.deliveryDate < countDate) {
+            continue;
+        }
+
+        // A count-day delivery is extra stock only when the user says it
+        // was not included in the count. Later confirmed orders are pending
+        // deliveries and must always participate in the forecast.
+        if (
+            order.deliveryDate === countDate &&
+            todayDeliveryIncluded !== false
+        ) {
+            continue;
+        }
+
         for (const item of order.items) {
             if (!productIds.has(item.productId)) {
             continue;
@@ -595,21 +606,38 @@
             );
             }
 
-            totals.set(
-            item.productId,
-            (totals.get(item.productId) || 0) +
-            quantity
-            );
+            const key = item.productId + "|" + order.deliveryDate;
+            const total = totals.get(key) || {
+            productId: item.productId,
+            deliveryDate: order.deliveryDate,
+            quantity: 0
+            };
+
+            total.quantity += quantity;
+            totals.set(key, total);
         }
         }
 
-        return Array.from(totals, ([productId, quantity]) => ({
-        productId,
-        deliveryDate: countDate,
-        quantity,
+        return Array.from(totals.values()).map(item => ({
+        ...item,
         includedInStock: false,
         source: "confirmed_order"
         })).filter(item => item.quantity > 0);
+    }
+
+    // Compatibility helper for callers interested only in count-day stock.
+    function buildCountDayDeliveries(
+        confirmedOrders,
+        countDate,
+        todayDeliveryIncluded,
+        products
+    ) {
+        return buildForecastDeliveries(
+        confirmedOrders,
+        countDate,
+        todayDeliveryIncluded,
+        products
+        ).filter(item => item.deliveryDate === countDate);
     }
 
 
@@ -649,8 +677,8 @@
             )
             ]);
 
-            const countDayDeliveries =
-            buildCountDayDeliveries(
+            const forecastDeliveries =
+            buildForecastDeliveries(
                 confirmedOrders,
                 fromDate,
                 todayDeliveryIncluded,
@@ -660,7 +688,7 @@
             return {
             ...productInputs,
             confirmedOrders,
-            countDayDeliveries
+            forecastDeliveries
             };
     }
 
@@ -674,6 +702,7 @@
       loadProductInputs,
       loadConfirmedOrders,
       loadCalculationData,
-      buildCountDayDeliveries
+      buildCountDayDeliveries,
+      buildForecastDeliveries
     });
 })();

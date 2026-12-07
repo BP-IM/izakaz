@@ -944,11 +944,11 @@
             values
           );
 
-          // Only verified arrivals may be supplied.
-          // Currently none are marked verified
-          // by CalculationService.
+          // The service preserves every confirmed order's product and
+          // delivery date. Future deliveries remain in the forecast, while
+          // count-day stock is added only when it was not counted already.
           const deliveries = (
-            data.countDayDeliveries || []
+            data.forecastDeliveries || []
           )
             .filter(
               delivery =>
