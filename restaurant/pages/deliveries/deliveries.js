@@ -501,6 +501,8 @@
         if (filters) filters.hidden = !visible;
         if (refresh) refresh.hidden = !visible;
         if (tabs) tabs.hidden = !visible;
+        const planPanel = root.querySelector("#rdPlannedDeliveries");
+        if (planPanel) planPanel.hidden = !visible;
     }
 
     function orderCard(order) {
@@ -2092,6 +2094,14 @@
 
         ensureTabs();
 
+        let planPanel;
+        import("./planned-deliveries.js").then(module => {
+            if (active(context)) planPanel = module.mountPlannedDeliveries(context);
+        }).catch(() => {
+            const status = root.querySelector("[data-plan-status]");
+            if (active(context) && status) status.textContent = "Не удалось загрузить плановые поставки.";
+        });
+
         root.querySelectorAll("[data-supplier]")
             .forEach(node => {
                 node.addEventListener(
@@ -2137,7 +2147,7 @@
         root.querySelector("#rdRefresh")
             ?.addEventListener(
                 "click",
-                refresh,
+                () => { refresh(); planPanel?.refresh(); },
                 { signal: context.signal }
             );
 

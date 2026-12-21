@@ -536,13 +536,35 @@
 // CONFIRMED DELIVERIES FOR FORECAST
 // ==========================================
 
+    async function loadPlannedDeliveries(db, { restaurantId, supplier, fromDate, toDate }) {
+        const { data, error } = await db.from("planned_deliveries")
+            .select("id,delivery_date,items")
+            .eq("restaurant_id", restaurantId).eq("supplier", supplier)
+            .eq("status", "planned").is("linked_order_id", null)
+            .gte("delivery_date", fromDate).lte("delivery_date", toDate)
+            .order("delivery_date").limit(1000);
+        // The old installation can continue calculating until the migration is applied.
+        if (error?.code === "42P01" || error?.code === "PGRST205") return [];
+        if (error) throw new Error("Планы поставок: " + error.message);
+        if ((data || []).length === 1000) throw new Error("Слишком много планов поставок.");
+        return (data || []).map(row => ({
+            orderId: row.id, deliveryDate: row.delivery_date, source: "manual_plan",
+            items: row.items.map(item => ({
+                productId: item.product_id, orderUnit: "case",
+                orderedUnits: Number(item.cases) * Number(item.units_per_case)
+            }))
+        }));
+    }
+
     function buildForecastDeliveries(
         confirmedOrders,
         countDate,
         todayDeliveryIncluded,
-        products
+        products,
+        plannedDeliveries = []
     ) {
-        const todayOrders = confirmedOrders.filter(
+        const candidates = [...confirmedOrders, ...plannedDeliveries];
+        const todayOrders = candidates.filter(
         order => order.deliveryDate === countDate
         );
 
@@ -550,20 +572,18 @@
         throw new Error(
             "Выбрано «Не учитывать», но на " +
             countDate +
-            " нет подтверждённого заказа. " +
+            " нет подтверждённого заказа или плана поставки. " +
             "Проверьте поставку."
         );
         }
 
-        const productIds = new Set(
-        products.map(product => product.id)
-        );
+        const productsById = new Map(products.map(product => [String(product.id), product.id]));
 
         // Do not merge different arrival dates: each delivery becomes
         // available on the following day in the forecast calculator.
         const totals = new Map();
 
-        for (const order of confirmedOrders) {
+        for (const order of candidates) {
         // Earlier deliveries are already represented by counted stock.
         if (order.deliveryDate < countDate) {
             continue;
@@ -580,7 +600,7 @@
         }
 
         for (const item of order.items) {
-            if (!productIds.has(item.productId)) {
+            if (!productsById.has(String(item.productId))) {
             continue;
             }
 
@@ -606,10 +626,12 @@
             );
             }
 
-            const key = item.productId + "|" + order.deliveryDate;
+            const source = order.source || "confirmed_order";
+            const key = item.productId + "|" + order.deliveryDate + "|" + source;
             const total = totals.get(key) || {
-            productId: item.productId,
+            productId: productsById.get(String(item.productId)),
             deliveryDate: order.deliveryDate,
+            source,
             quantity: 0
             };
 
@@ -620,8 +642,7 @@
 
         return Array.from(totals.values()).map(item => ({
         ...item,
-        includedInStock: false,
-        source: "confirmed_order"
+        includedInStock: false
         })).filter(item => item.quantity > 0);
     }
 
@@ -656,25 +677,11 @@
             todayDeliveryIncluded = null
             }
         ) {
-            const [
-            productInputs,
-            confirmedOrders
-            ] = await Promise.all([
-            loadProductInputs(
-                db,
-                restaurantId,
-                products
-            ),
-
-            loadConfirmedOrders(
-                db,
-                {
-                restaurantId,
-                supplier,
-                fromDate,
-                toDate
-                }
-            )
+            const filters = { restaurantId, supplier, fromDate, toDate };
+            const [productInputs, confirmedOrders, plannedDeliveries] = await Promise.all([
+                loadProductInputs(db, restaurantId, products),
+                loadConfirmedOrders(db, filters),
+                loadPlannedDeliveries(db, filters)
             ]);
 
             const forecastDeliveries =
@@ -682,7 +689,8 @@
                 confirmedOrders,
                 fromDate,
                 todayDeliveryIncluded,
-                products
+                products,
+                plannedDeliveries
             );
 
             return {
@@ -701,6 +709,7 @@
     Object.freeze({
       loadProductInputs,
       loadConfirmedOrders,
+      loadPlannedDeliveries,
       loadCalculationData,
       buildCountDayDeliveries,
       buildForecastDeliveries

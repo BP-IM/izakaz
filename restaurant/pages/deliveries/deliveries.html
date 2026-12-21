@@ -3,7 +3,7 @@
   <header class="rd-header">
     <div>
       <h2>Поставки</h2>
-      <p>Подтверждённые заказы ресторана</p>
+      <p>Заказы и плановые поставки ресторана</p>
     </div>
 
     <button
@@ -95,6 +95,17 @@
 
 </div>
 
+
+  <details id="rdPlannedDeliveries" class="rd-plan-panel">
+    <summary>Плановые поставки</summary>
+    <div class="rd-plan-body">
+      <p>Планы попадают в прогноз, но не меняют фактические остатки.</p>
+      <button type="button" class="rd-refresh" data-plan-add disabled>+ Запланировать поставку</button>
+      <p data-plan-status role="status"></p>
+      <div data-plan-editor hidden></div>
+      <div data-plan-list></div>
+    </div>
+  </details>
 
   <div class="rd-content" id="rdContent">
     <div class="rd-empty">
